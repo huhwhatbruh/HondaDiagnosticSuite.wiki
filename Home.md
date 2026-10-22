@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://github.com/huhwhatbruh/HondaDiagnosticSuite/wiki/images/banner.jpg" alt="Wireframe render of a Honda sedan" width="100%">
+  <img src="https://github.com/huhwhatbruh/HondaDiagnosticSuite/wiki/images/spin.gif" alt="Rotating wireframe car" width="100%">
 </p>
 
 # Honda Diagnostic Suite
@@ -37,14 +37,6 @@ a health history of your car, with no Windows, no Wine and no dealer software.
 | **Platform** | Linux |
 | **First release** | Read-only: scan, codes, live data, history, health report, export |
 | **Source** | Private for now, access on request |
-
-## The model
-
-<p align="center">
-  <img src="https://github.com/huhwhatbruh/HondaDiagnosticSuite/wiki/images/turntable.gif" alt="Rotating wireframe car" width="560">
-</p>
-
-The desktop app draws this model live on its welcome screen: it turns by itself and you can drag it to spin or tilt it.
 
 ---
 
