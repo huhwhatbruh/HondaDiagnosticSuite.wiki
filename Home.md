@@ -33,7 +33,7 @@ a health history of your car, with no Windows, no Wine and no dealer software.
 | | |
 |---|---|
 | **Confirmed on** | 2015 Honda Accord 2.4 (K24W1, CVT) with a GODIAG GD101 in J2534 mode |
-| **Platform** | Linux |
+| **Platform** | Linux x86_64 |
 | **First release** | Read-only: scan, codes, live data, history, health report, export |
 | **Source** | Private for now, access on request |
 

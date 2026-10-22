@@ -12,6 +12,8 @@ trouble codes. Anything else is refused inside the program before it reaches the
 
 ## What the first release does not do
 
+The release build refuses these requests inside the program, whatever it is asked: it does not send them, and the app does not show the buttons for them.
+
 - It does **not** clear trouble codes.
 - It does **not** run actuator (bi-directional) tests such as fans or clutches.
 - It does **not** write anything: no adaptation resets, no learn values, no calibration, no reflash.
