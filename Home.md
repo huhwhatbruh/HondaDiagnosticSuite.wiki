@@ -15,19 +15,19 @@ a health history of your car, with no Windows, no Wine and no dealer software.
 
 | | |
 |---|---|
-| 🚀 **[Getting started](Getting-Started)** | Install, connect an adapter, run your first scan |
-| 🚗 **[Supported vehicles](Supported-Vehicles)** | What is confirmed, what is untested |
-| 🔌 **[Adapters](Adapters)** | Which interfaces work and what to type for each |
-| 🛡️ **[Safety](Safety)** | What the tool will and will not send to your car |
+| **[Getting started](Getting-Started)** | Install, connect an adapter, run your first scan |
+| **[Supported vehicles](Supported-Vehicles)** | What is confirmed, what is untested |
+| **[Adapters](Adapters)** | Which interfaces work and what to type for each |
+| **[Safety](Safety)** | What the tool will and will not send to your car |
 
 ## Learn more
 
 | | |
 |---|---|
-| 🔒 **[Privacy and sharing](Privacy-and-Sharing)** | The opt-in diagnostics bundle, field by field |
-| 🤝 **[Contributing a vehicle](Contributing-a-Vehicle)** | Help the project support your Honda |
-| ❓ **[FAQ](FAQ)** | Short answers |
-| 🗺️ **[Roadmap](Roadmap)** | What comes next |
+| **[Privacy and sharing](Privacy-and-Sharing)** | The opt-in diagnostics bundle, field by field |
+| **[Contributing a vehicle](Contributing-a-Vehicle)** | Help the project support your Honda |
+| **[FAQ](FAQ)** | Short answers |
+| **[Roadmap](Roadmap)** | What comes next |
 
 ## At a glance
 

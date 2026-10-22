@@ -1,4 +1,4 @@
-**[🏠 Home](Home)**
+**[Home](Home)**
 
 **Use it**
 - [Getting started](Getting-Started)
