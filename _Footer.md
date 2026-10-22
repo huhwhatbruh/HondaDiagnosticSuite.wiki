@@ -1,0 +1,1 @@
+Independent project, not affiliated with Honda Motor Co. · [Report a problem](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues) · [Vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md)
