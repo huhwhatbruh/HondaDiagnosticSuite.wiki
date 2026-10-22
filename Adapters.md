@@ -16,8 +16,6 @@ An adapter is named with `-a` on the command line (the app has a picker with the
 | `sim` | Built-in simulated car, no hardware |
 | `replay:FILE` | Replays a recorded capture, no hardware |
 
-Set-up for each kind (udev rule, serial group, compiler for the GD101's J2534 mode, bringing a SocketCAN interface up) is in the table in [Getting started](Getting-Started).
-
 `hondascan ports` lists the USB serial adapters it can see; `hondascan -a <adapter> adapter` shows the adapter's version
 and the car's battery voltage.
 
