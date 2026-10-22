@@ -22,5 +22,5 @@ the scanner discovers control units by asking for them, so many cars may work. R
 
 ## Add your car
 
-Run a scan, export a bundle and open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md). See
+Run a scan and open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md). See
 [Contributing a vehicle](Contributing-a-Vehicle).

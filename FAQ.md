@@ -14,8 +14,7 @@ history of your car.
 
 **Is the source open?** Not yet: it is private for now and access is given on request.
 
-**Does it send my data anywhere?** Only if you turn on sharing, and then only what you have previewed.
-See [Privacy and sharing](Privacy-and-Sharing).
+**Does it send my data anywhere?** No. It talks to your adapter and saves to your own disk.
 
 **Windows or macOS?** Not tried. Only the Linux build has been run.
 

@@ -24,7 +24,6 @@ a health history of your car, with no Windows, no Wine and no dealer software.
 
 | | |
 |---|---|
-| **[Privacy and sharing](Privacy-and-Sharing)** | The opt-in diagnostics bundle, field by field |
 | **[Contributing a vehicle](Contributing-a-Vehicle)** | Help the project support your Honda |
 | **[FAQ](FAQ)** | Short answers |
 | **[Roadmap](Roadmap)** | What comes next |

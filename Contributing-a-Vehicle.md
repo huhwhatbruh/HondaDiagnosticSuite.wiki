@@ -16,9 +16,8 @@ tell us what happened, including when nothing worked.
 1. Scan: `hondascan -a <adapter> scan`. Note which systems were found.
 2. Read codes: `hondascan -a <adapter> dtc`.
 3. Optional: record a short drive (the app does this automatically per session).
-4. Export a bundle you can attach: `hondascan telemetry export --out bundle.json`.
-   Open the file and read it first; it has no VIN, name or home folder in it. Add `--logs` for more detail.
-5. Open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md), fill in the car and what worked, and attach the file.
+4. Save the output of both commands. Remove your VIN from anything you attach.
+5. Open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md), fill in the car and what worked, and paste the output.
 
 If you would rather help directly, say so in the issue and you can be added to the private repository with the source code.
 

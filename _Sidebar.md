@@ -8,7 +8,6 @@
 
 **Help out**
 - [Contributing a vehicle](Contributing-a-Vehicle)
-- [Privacy and sharing](Privacy-and-Sharing)
 
 **More**
 - [FAQ](FAQ)
