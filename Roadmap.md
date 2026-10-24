@@ -10,7 +10,7 @@ Order, not dates.
 **Next**
 4. **More cars.** Driven by vehicle reports.
 5. **ABS and power steering on the car we have.** They never answered from the diagnostic connector; the cause is still unknown (see the README's field notes).
-6. **Older Hondas on K-line.** The client exists and has only run against a simulator; Honda's own older protocol has no driver yet.
+6. **Older Hondas on K-line.** Generic OBD-II for cars before about 2008 shipped in 0.1.3 (`elm-obd`, see [Getting started](Getting-Started#cars-before-about-2008)); it has only run against a simulator, so the first report from a real car is what is needed. Honda's own older protocol has no driver yet.
 7. **Other platforms.** A Windows port (130 compile errors today, all from Linux-only socket, serial and poll calls) and macOS.
 8. **Actuator tests and writing functions**, only after they have been checked on a real car with the safeguards in [Safety](Safety).
 
