@@ -12,7 +12,8 @@ An adapter is named with `-a` on the command line (the app has a picker with the
 | `gd101-j2534` | GODIAG GD101 in J2534 mode, through the project's native Linux driver (**confirmed on a car**) |
 | `gd101` | GODIAG GD101 in ELM mode |
 | `elm:/dev/ttyUSB0` | ELM327 and compatible clones, STN11xx / OBDLink |
-| `elm-obd9141`, `gd101-obd9141` | Generic OBD-II on the K-line (ISO 9141-2) for older cars |
+| `elm-obd:/dev/ttyUSB0`, `gd101-obd` | Generic OBD-II on the K-line for older cars: tries ISO 9141-2, then ISO 14230-4 (5-baud, then fast start) and keeps whichever the car answers (**untested on a car**) |
+| `elm-obd9141`, `gd101-obd9141` | The same, forced to ISO 9141-2 |
 | `sim` | Built-in simulated car, no hardware |
 | `replay:FILE` | Replays a recorded capture, no hardware |
 

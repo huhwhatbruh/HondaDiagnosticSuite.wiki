@@ -51,6 +51,20 @@ The simulated car answers like a real one, so you can look around the app before
 2. Connect from the app's top bar, or run `./hondascan -a <adapter> scan`. Adapter names are on the [Adapters](Adapters) page.
 3. Read codes: the app's Trouble codes tab, or `./hondascan -a <adapter> dtc`.
 
+### Cars before about 2008
+
+These have no CAN bus, so `scan` finds nothing. They answer generic OBD-II on the K-line instead (pin 7 of the OBD-II port). With an ELM327:
+
+```
+./hondascan -a elm-obd:/dev/ttyUSB0 obd scan
+./hondascan -a elm-obd:/dev/ttyUSB0 obd dtc
+./hondascan -a elm-obd:/dev/ttyUSB0 obd live
+```
+
+`elm-obd` tries ISO 9141-2 and both ISO 14230-4 starts and keeps whichever the car answers. This reads engine and emissions data only, and
+it cannot clear codes or write anything. Honda's own systems on these cars (ABS, airbags) are not supported yet. It has not been run on a car:
+if it fails, run it again with `--log run.txt` (the file holds exactly what the adapter printed; remove your VIN from it) and attach it to a vehicle report.
+
 If something does not work, that is useful information: open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md).
 
 ## Troubleshooting

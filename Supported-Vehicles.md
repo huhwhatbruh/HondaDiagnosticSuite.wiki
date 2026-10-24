@@ -12,7 +12,7 @@ the scanner discovers control units by asking for them, so many cars may work. R
 |---|---|---|---|---|
 | 2015 Honda Accord | 2.4 L (K24W1), CVT | GODIAG GD101, J2534 mode | Scan (engine/CVT, SRS, meter), trouble codes, freeze frame, emissions readiness, live data, recorded drives | **Confirmed** |
 | Other Hondas on CAN | | | | untested |
-| Older Hondas on K-line | | | Generic OBD-II over ISO 9141-2 is implemented; Honda-specific K-line systems are not complete | untested |
+| Older Hondas on K-line (before about 2008) | | ELM327 (`elm-obd`) | Generic OBD-II (trouble codes, VIN, live engine data) is implemented and has run only against a simulator; Honda-specific K-line systems are not complete | untested |
 
 ## Known limits on the confirmed car
 
