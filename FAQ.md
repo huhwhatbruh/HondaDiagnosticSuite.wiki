@@ -20,6 +20,6 @@ history of your car.
 
 **Do I have to install drivers?** No driver package. USB adapters need the udev rule from the archive, and the GODIAG GD101 in J2534 mode needs a C compiler installed once. Details are in [Getting started](Getting-Started).
 
-**Windows or macOS?** Not tried. Only the Linux build has been run.
+**Windows or macOS?** Not yet. Only Linux has been run. A Windows build fails with 130 compile errors, all from Linux-only calls (SocketCAN, `poll`, `ioctl`, termios), so the scanner needs a real port. macOS is untried.
 
 **Is this from Honda?** No. It is an independent project.

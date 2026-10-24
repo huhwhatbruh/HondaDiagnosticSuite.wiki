@@ -11,7 +11,7 @@ Order, not dates.
 4. **More cars.** Driven by vehicle reports.
 5. **ABS and power steering on the car we have.** They never answered from the diagnostic connector; the cause is still unknown (see the README's field notes).
 6. **Older Hondas on K-line.** The client exists and has only run against a simulator; Honda's own older protocol has no driver yet.
-7. **Other platforms.** Windows and macOS builds.
+7. **Other platforms.** A Windows port (130 compile errors today, all from Linux-only socket, serial and poll calls) and macOS.
 8. **Actuator tests and writing functions**, only after they have been checked on a real car with the safeguards in [Safety](Safety).
 
 This page will change as reports come in.
