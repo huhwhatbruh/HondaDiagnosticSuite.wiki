@@ -50,8 +50,30 @@ A fake that is easier than the hardware proves nothing. The simulated bus filter
 queue. The ELM327 emulator waits out its timeout like the real chip. The simulated control units refuse what real ones refuse.
 Scanning the simulated car takes 0.17 s on the wall and 0.02 s of CPU.
 
-## What the car taught us
+## Field notes from the car
 
-See the [field notes in the README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#field-notes-from-the-car): a coolant
-reading of -3 degrees that was a wrong formula, three misfires that were not a trouble code, an ABS that never answered, and a
-memory wall the tool was built to find.
+Every number was measured on the Accord and logged; none is assumed.
+
+- **A long drive, 44,149 reads.** 135 failed, and every one of them was the same 27 data groups the car refuses (asked five times
+  each). A refusal is the car saying "not here", not a fault, and the tool shows it that way. Reply times: the CVT answers in 3 to
+  11 ms, the engine computer in 1 to 49 ms, the instrument cluster in about 100 ms, and the SRS unit as slowly as 220 ms, which is
+  why the timeout cannot be lowered.
+- **Three misfires and no trouble code.** On a drive home the engine counted three misfires, cylinder 3 once and cylinder 1 twice,
+  and set no code. All three fell inside bursts of knock retard (12.0, 6.5 and 11.5 degrees within 15 seconds). Knock retard climbs
+  with revs: 0.01 degrees below 1,000 rpm, 2.2 at 2,500, 5.5 at 3,500, 9.4 at 5,500. The long-term fuel trim stayed at 0.96 to 0.99
+  and showed no lean or rich correction. Cause not established; octane is a guess, labelled as one.
+- **Coolant at -3 degrees.** The first version of the drive analysis decoded coolant temperature with the wrong formula and reported
+  -1 to -3 degrees C on a warm engine. Through the database's own converters the real values were 71 to 85 degrees. The same trap:
+  an empty freeze-frame group also carries a temperature and an rpm, and showed -40 degrees and 0 rpm until it was skipped.
+- **The car that went quiet.** At ignition off the engine computer stops answering; the recorder counted four failed reads. The SRS
+  unit, still powered, answered a presence check and made the recorder forget which reads to excuse. It is tracked per address now.
+- **The ABS and power steering never answered.** From the diagnostic connector, with 29-bit and 11-bit addressing, and with a
+  passive listen on all frames for four seconds each: silence. Honda's own tool has a second CAN controller on connector pins 3
+  and 11 that the GD101 cannot use, but the vendor's connection code asks this adapter for the same pins as this tool does, so the
+  difference is somewhere else. Still unsolved.
+- **A wall found by building the tool to climb it.** `ramwatch` was built to read the engine computer's RAM and found the gate
+  instead: memory reads are refused by a permanent calibration bit. The tool stays, as the instrument that found the wall. The
+  plan to find the ignition map moved to modelling it from live data (best single-candidate correlation 0.79) before the project
+  turned to diagnosis and reliability instead of tuning.
+- **The engine computer's unlock is not the one Honda's tool uses.** It has its own check, read out of its ROM image and accepted
+  by the car on the first live try.

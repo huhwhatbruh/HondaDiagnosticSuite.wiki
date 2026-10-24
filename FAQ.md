@@ -16,7 +16,7 @@ history of your car.
 
 **Does it send my data anywhere?** No. It talks to your adapter and saves to your own disk.
 
-**Which download do I need?** The glibc2.35 archive, on any Linux with glibc 2.35 or newer (`ldd --version`). The glibc2.43 archive is the same program built on a very new system and only starts on equally new ones. See [Getting started](Getting-Started).
+**Which download do I need?** The one archive on the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases), on any Linux with glibc 2.35 or newer (`ldd --version`). See [Getting started](Getting-Started).
 
 **Do I have to install drivers?** No driver package. USB adapters need the udev rule from the archive, and the GODIAG GD101 in J2534 mode needs a C compiler installed once. Details are in [Getting started](Getting-Started).
 

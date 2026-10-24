@@ -2,22 +2,20 @@
 
 ## 1. Download
 
-Get an archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has
-two builds of the same program, each with a `.sha256` file:
+Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has one
+archive, with a `.sha256` file:
 
 | Archive | Built on | Runs on |
 |---|---|---|
-| `hondascan-<version>-linux-x86_64-glibc2.35.tar.gz` | Ubuntu 22.04 | **Use this one.** Tested on Ubuntu 22.04. Any Linux x86_64 with glibc 2.35 or newer should run it (Debian 12 and later, Fedora, Arch: not tested) |
-| `hondascan-<version>-linux-x86_64-glibc2.43.tar.gz` | Arch-based, glibc 2.43 | Only distributions that new (current Arch, CachyOS, Fedora rawhide). On an older system it refuses to start |
+| `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 (Debian 12 and later, Fedora, Arch: not tested) |
 
-Not sure which you need? Run `ldd --version`: 2.35 or higher runs the first archive. If it prints a lower number, the
-program will not run on that system yet.
+Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system yet.
 
 Check and unpack (use the file names you downloaded):
 
 ```
-sha256sum -c hondascan-<version>-linux-x86_64-glibc2.35.tar.gz.sha256
-tar xzf hondascan-<version>-linux-x86_64-glibc2.35.tar.gz
+sha256sum -c hondascan-<version>-linux-x86_64.tar.gz.sha256
+tar xzf hondascan-<version>-linux-x86_64.tar.gz
 cd hondascan-<version>-linux-x86_64
 ```
 
@@ -59,7 +57,7 @@ If something does not work, that is useful information: open a [vehicle report](
 
 | You see | Cause | Fix |
 |---|---|---|
-| ``version `GLIBC_2.43' not found`` (from the loader) | You downloaded the glibc2.43 archive on an older system | Use the glibc2.35 archive |
+| ``version `GLIBC_2.35' not found`` (from the loader) | Your system's glibc is older than 2.35 | Use a newer distribution (Ubuntu 22.04 or later) |
 | `selfcheck` warns about the udev rule | Rule not installed | Step 2, the udev row |
 | GD101 J2534 reports a missing compiler | No `cc`, `gcc` or `clang` | Install one (`build-essential` on Debian and Ubuntu, `base-devel` on Arch) |
 | The adapter is busy or answers nonsense after using GODIAG's Windows software | The adapter keeps state | Unplug and replug it |
@@ -75,5 +73,4 @@ cd hondascan && cargo build --release                                 # also bui
 cd hondascan-gui && cargo run --release                               # the desktop app
 ```
 
-The 3D car on the welcome screen is not in the repository, so that screen is empty in a source build. A build from source is not
-the read-only release: see [Safety](Safety).
+A build from source is not the read-only release: see [Safety](Safety).
