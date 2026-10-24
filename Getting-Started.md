@@ -7,7 +7,7 @@ archive, with a `.sha256` file:
 
 | Archive | Built on | Runs on |
 |---|---|---|
-| `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 (Debian 12 and later, Fedora, Arch: not tested) |
+| `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 and Arch (CachyOS); Debian 12 and later and Fedora: not tested |
 
 Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system yet.
 
