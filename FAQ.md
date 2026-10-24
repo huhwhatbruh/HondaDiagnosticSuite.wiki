@@ -12,7 +12,7 @@ history of your car.
 
 **Is it free?** Yes.
 
-**Is the source open?** Not yet: it is private for now and access is given on request.
+**Is the source open?** Yes, under the GNU GPL v3 or later, in the [repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite). The vehicle database is in it, derived from Honda's own data and not covered by the GPL (see the README's License section). To build it, see [Getting started](Getting-Started#build-from-source).
 
 **Does it send my data anywhere?** No. It talks to your adapter and saves to your own disk.
 

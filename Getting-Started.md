@@ -63,3 +63,17 @@ If something does not work, that is useful information: open a [vehicle report](
 | `selfcheck` warns about the udev rule | Rule not installed | Step 2, the udev row |
 | GD101 J2534 reports a missing compiler | No `cc`, `gcc` or `clang` | Install one (`build-essential` on Debian and Ubuntu, `base-devel` on Arch) |
 | The adapter is busy or answers nonsense after using GODIAG's Windows software | The adapter keeps state | Unplug and replug it |
+
+## Build from source
+
+The source is in the [repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite). You need Rust 1.92 or newer (`rustup`),
+and a C compiler for the GODIAG GD101's J2534 mode. The vehicle database is in the repository, so there is nothing to generate.
+
+```
+cd hondascan && cargo run --release --bin hondascan -- -a sim scan   # scanner, against the simulated car
+cd hondascan && cargo build --release                                 # also builds hondascan-rpc, the app's backend
+cd hondascan-gui && cargo run --release                               # the desktop app
+```
+
+The 3D car on the welcome screen is not in the repository, so that screen is empty in a source build. A build from source is not
+the read-only release: see [Safety](Safety).

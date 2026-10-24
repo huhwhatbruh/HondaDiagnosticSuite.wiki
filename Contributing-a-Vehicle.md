@@ -19,7 +19,7 @@ tell us what happened, including when nothing worked.
 4. Save the output of both commands. Remove your VIN from anything you attach.
 5. Open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md), fill in the car and what worked, and paste the output.
 
-If you would rather help directly, say so in the issue and you can be added to the private repository with the source code.
+The source is public: if you would rather fix or add something yourself, open a pull request on the [repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite). [Getting started](Getting-Started#build-from-source) shows how to build it.
 
 ## If something fails
 

@@ -8,8 +8,8 @@
 a health history of your car, with no Windows, no Wine and no dealer software.
 
 > [!NOTE]
-> This wiki is young and growing. Pages marked **to be written** are placeholders so the structure is settled. The
-> [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#readme) has the short version.
+> The [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#readme) has the short version, including what is done and
+> what has only run on simulators. Pages marked **to be written** are placeholders.
 
 ## Start here
 
@@ -19,6 +19,7 @@ a health history of your car, with no Windows, no Wine and no dealer software.
 | **[Supported vehicles](Supported-Vehicles)** | What is confirmed, what is untested |
 | **[Adapters](Adapters)** | Which interfaces work and what to type for each |
 | **[Safety](Safety)** | What the tool will and will not send to your car |
+| **[How it was built](How-It-Was-Built)** | The decompiler, the firmware, the checks, the numbers |
 
 ## Learn more
 
@@ -35,7 +36,7 @@ a health history of your car, with no Windows, no Wine and no dealer software.
 | **Confirmed on** | 2015 Honda Accord 2.4 (K24W1, CVT) with a GODIAG GD101 in J2534 mode |
 | **Platform** | Linux x86_64 |
 | **First release** | Read-only: scan, codes, live data, history, health report, export |
-| **Source** | Private for now, access on request |
+| **Source** | Open, GPL-3.0-or-later, vehicle database included: [the repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite) |
 
 ---
 

@@ -2,10 +2,16 @@
 
 Order, not dates.
 
-1. **First public release (read-only): out.** Scan, codes, live data, history, health report, export. See the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases).
-2. **More cars.** Driven by vehicle reports.
-3. **Other platforms.** Windows and macOS builds.
-4. **Actuator tests and writing functions**, only after they have been checked on a real car with the safeguards in
-   [Safety](Safety).
+**Done**
+1. **First public release (read-only):** scan, codes, live data, history, health report, export. See the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases).
+2. **The source, open** under the GPL, with the vehicle database included. See [Getting started](Getting-Started#build-from-source).
+3. **A read-only phone gateway** in the source (live data on an iPhone over Wi-Fi or Bluetooth).
+
+**Next**
+4. **More cars.** Driven by vehicle reports.
+5. **ABS and power steering on the car we have.** They never answered from the diagnostic connector; the cause is still unknown (see the README's field notes).
+6. **Older Hondas on K-line.** The client exists and has only run against a simulator; Honda's own older protocol has no driver yet.
+7. **Other platforms.** Windows and macOS builds.
+8. **Actuator tests and writing functions**, only after they have been checked on a real car with the safeguards in [Safety](Safety).
 
 This page will change as reports come in.

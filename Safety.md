@@ -21,6 +21,11 @@ The release build refuses these requests inside the program, whatever it is aske
 These exist in development and have never been run on a real car. They will not be offered until they have been, with
 strict simulators, a confirmation at every step, your VIN matched, and the conditions the original tool checks.
 
+> [!WARNING]
+> **A build from source does not have this guard.** The read-only refusal is part of the release build only. In a build from the
+> source, the code for clearing codes, actuator tests and the writing functions is present and can be used, behind a
+> confirmation at each step. None of it has ever been run on a real car. Do not use it on yours.
+
 ## Reading is not free
 
 A diagnostic tool still shares the bus with your car. Keep the car stationary while scanning, keep the battery healthy, and
