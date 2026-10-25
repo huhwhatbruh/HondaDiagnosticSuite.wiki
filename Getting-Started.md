@@ -12,7 +12,7 @@ archives, each with a `.sha256` file:
 
 Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system yet.
 
-**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. Only 64-bit J2534 DLLs load. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
+**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. Only 64-bit J2534 DLLs load. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. Use 0.2.1 or newer; 0.2.0 drew light-grey edges and a white search box when Windows was in light mode. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
 
 Check and unpack on Linux (use the file names you downloaded):
 
