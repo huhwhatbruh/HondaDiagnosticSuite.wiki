@@ -4,8 +4,8 @@
 
 # Honda Diagnostic Suite
 
-**An open, native Linux diagnostic tool for Honda vehicles.** Read trouble codes and live data, record every drive and keep
-a health history of your car, with no Windows, no Wine and no dealer software.
+**An open, native diagnostic tool for Honda vehicles, for Linux and Windows.** Read trouble codes and live data, record every drive and keep
+a health history of your car, with no Wine and no dealer software.
 
 > [!NOTE]
 > The [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#readme) has the short version, including what is done and

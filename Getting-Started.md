@@ -2,16 +2,19 @@
 
 ## 1. Download
 
-Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has one
-archive, with a `.sha256` file:
+Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has two
+archives, each with a `.sha256` file:
 
 | Archive | Built on | Runs on |
 |---|---|---|
 | `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 and Arch (CachyOS); Debian 12 and later and Fedora: not tested |
+| `hondascan-<version>-windows-x86_64.zip` | mingw-w64 (cross-built on Linux) | 64-bit Windows 10 or 11. Run under Wine only, not yet on a real Windows machine or a car |
 
 Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system yet.
 
-Check and unpack (use the file names you downloaded):
+**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. Only 64-bit J2534 DLLs load. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
+
+Check and unpack on Linux (use the file names you downloaded):
 
 ```
 sha256sum -c hondascan-<version>-linux-x86_64.tar.gz.sha256
@@ -24,7 +27,7 @@ and the data they need, side by side. Keep them together; run them from anywhere
 
 ## 2. What the machine needs
 
-Nothing for the program itself: no Python, no Rust, no Wine, no Windows driver. Around it:
+Nothing for the program itself: no Python, no Rust, no Wine, no Windows driver (on Linux; Windows needs the adapter's own driver). Around it, on Linux:
 
 | Need | For | What to do |
 |---|---|---|

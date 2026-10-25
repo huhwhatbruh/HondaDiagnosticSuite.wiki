@@ -3,7 +3,7 @@
 **Will it work on my Honda?** Maybe. It has been confirmed on one car; see [Supported vehicles](Supported-Vehicles).
 Trying it is read-only, and a report either way helps.
 
-**Does it need Windows or Wine?** No. It is a native Linux program, including the GODIAG GD101 driver.
+**Does it need Windows or Wine?** No. It is a native Linux program, including the GODIAG GD101 driver, and since 0.2.0 there is also a native Windows build (a zip of `.exe` files).
 
 **Can it clear my check-engine light?** Not in the first release. See [Safety](Safety).
 
@@ -20,6 +20,6 @@ history of your car.
 
 **Do I have to install drivers?** No driver package. USB adapters need the udev rule from the archive, and the GODIAG GD101 in J2534 mode needs a C compiler installed once. Details are in [Getting started](Getting-Started).
 
-**Windows or macOS?** Not yet. Only Linux has been run. A Windows build fails with 130 compile errors, all from Linux-only calls (SocketCAN, `poll`, `ioctl`, termios), so the scanner needs a real port. macOS is untried.
+**Windows or macOS?** Windows: yes since 0.2.0, 64-bit, as `hondascan-0.2.0-windows-x86_64.zip`. It has run under Wine (a scan of the simulated car, the app window, serial open/read/timeout) but not yet on a real Windows machine or a car, so reports are welcome. Serial and ELM327 adapters use their COM port; J2534 devices such as the GD101 use the maker's driver package, and only 64-bit J2534 DLLs load (many are 32-bit; a 32-bit build is not done). SocketCAN is Linux only. macOS is untried.
 
 **Is this from Honda?** No. It is an independent project.
