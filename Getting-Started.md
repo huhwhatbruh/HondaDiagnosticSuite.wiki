@@ -52,7 +52,7 @@ The simulated car answers like a real one, so you can look around the app before
 
 1. Plug the adapter into the OBD-II port, ignition on (engine running is fine for reading).
 2. Connect from the app's top bar, or run `./hondascan -a <adapter> scan`. Adapter names are on the [Adapters](Adapters) page.
-3. Read codes: the app's Trouble codes tab, or `./hondascan -a <adapter> dtc`.
+3. Read codes: the app's Trouble codes card (**Read codes**: tick the systems to read; nothing is read until you ask), or `./hondascan -a <adapter> dtc`.
 
 ### Cars before about 2008
 
