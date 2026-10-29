@@ -11,7 +11,7 @@ Order, not dates.
 4. **More cars.** Driven by vehicle reports.
 5. **ABS and power steering on the car we have.** They never answered from the diagnostic connector; the cause is still unknown (see the README's field notes).
 6. **Older Hondas on K-line.** Generic OBD-II for cars before about 2008 shipped in 0.1.3 (`elm-obd`, see [Getting started](Getting-Started#cars-before-about-2008)); it has only run against a simulator, so the first report from a real car is what is needed. Honda's own older protocol has no driver yet.
-7. **Other platforms.** Windows shipped in 0.2.0 but has only run under Wine: a real Windows machine and a 32-bit build (for 32-bit J2534 DLLs) are still to do. macOS is untried.
+7. **Other platforms.** Windows shipped in 0.2.0 but has only run under Wine: a real Windows machine is still to do, for the 64-bit build and the 32-bit one (0.3.1, for 32-bit J2534 DLLs). macOS is untried.
 8. **Actuator tests and writing functions**, only after they have been checked on a real car with the safeguards in [Safety](Safety).
 
 This page will change as reports come in.

@@ -9,10 +9,11 @@ archives, each with a `.sha256` file:
 |---|---|---|
 | `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 and Arch (CachyOS); Debian 12 and later and Fedora: not tested |
 | `hondascan-<version>-windows-x86_64.zip` | mingw-w64 (cross-built on Linux) | 64-bit Windows 10 or 11. Run under Wine only, not yet on a real Windows machine or a car |
+| `hondascan-<version>-windows-i686.zip` | mingw-w64 (cross-built on Linux) | 32-bit Windows, for 32-bit J2534 DLLs. Not yet run on a real Windows machine or a car |
 
 Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system yet.
 
-**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. Only 64-bit J2534 DLLs load. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. Use 0.2.1 or newer; 0.2.0 drew light-grey edges and a white search box when Windows was in light mode. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
+**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. The 64-bit archive loads only 64-bit J2534 DLLs; for a 32-bit one use the `windows-i686` archive. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. Use 0.2.1 or newer; 0.2.0 drew light-grey edges and a white search box when Windows was in light mode. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
 
 Check and unpack on Linux (use the file names you downloaded):
 
