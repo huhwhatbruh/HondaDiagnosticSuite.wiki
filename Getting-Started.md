@@ -2,7 +2,7 @@
 
 ## 1. Download
 
-Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has two
+Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has three
 archives, each with a `.sha256` file:
 
 | Archive | Built on | Runs on |
@@ -11,9 +11,9 @@ archives, each with a `.sha256` file:
 | `hondascan-<version>-windows-x86_64.zip` | mingw-w64 (cross-built on Linux) | 64-bit Windows 10 or 11. Run under Wine only, not yet on a real Windows machine or a car |
 | `hondascan-<version>-windows-i686.zip` | mingw-w64 (cross-built on Linux) | 32-bit Windows, for 32-bit J2534 DLLs. Not yet run on a real Windows machine or a car |
 
-Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system yet.
+Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system.
 
-**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. The 64-bit archive loads only 64-bit J2534 DLLs; for a 32-bit one use the `windows-i686` archive. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. Use 0.2.1 or newer; 0.2.0 drew light-grey edges and a white search box when Windows was in light mode. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
+**Windows:** unzip the archive anywhere and run `hondascan-gui.exe`, or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. The 64-bit archive loads only 64-bit J2534 DLLs; for a 32-bit one use the `windows-i686` archive. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
 
 Check and unpack on Linux (use the file names you downloaded):
 
@@ -34,12 +34,12 @@ Nothing for the program itself: no Python, no Rust, no Wine, no Windows driver (
 |---|---|---|
 | A desktop with OpenGL (EGL) and X11 or Wayland | The app window | Mesa and `libxkbcommon`, which desktop distributions normally include; the window itself has only been run on the author's machine. The command-line tool needs none of it |
 | The udev rule | USB adapters, the GODIAG GD101 | `sudo cp 60-hondascan.rules /etc/udev/rules.d/ && sudo udevadm control --reload`, then replug the adapter. Without it ModemManager can grab the adapter and your user may not be allowed to open it |
-| A C compiler (`cc`, `gcc` or `clang`) | GODIAG GD101 in J2534 mode | Install it once; the app builds its small native driver from `drivers/gd101_j2534.c` the first time |
+| A C compiler (`cc`, `gcc` or `clang`) | GODIAG GD101 in J2534 mode | Install it once; the tool builds its small native driver from `drivers/gd101_j2534.c` the first time |
 | The serial group | Serial and ELM327 adapters | `dialout` on Debian and Ubuntu, `uucp` on Arch: `sudo usermod -aG dialout $USER`, then log in again |
 | The CAN interface up | SocketCAN adapters | `sudo ip link set can0 up type can bitrate 500000` |
 
-`hondascan selfcheck` checks the list for you: it reports the database, the bundled files, the compiler, serial adapters
-and the udev rule, and says what is missing.
+`hondascan selfcheck` checks the list for you: it reports the database, the data and audit folders, the bundled files, the compiler,
+serial adapters and the udev rule, says what is missing, and exits 1 when something failed.
 
 ## 3. Try it without a car
 
@@ -47,7 +47,7 @@ and the udev rule, and says what is missing.
 ./hondascan -a sim scan
 ```
 
-The simulated car answers like a real one, so you can look around the app before touching hardware.
+The simulated car answers like a real one. In the app, pick `sim` as the adapter to look around before touching hardware.
 
 ## 4. First scan on a real car
 
@@ -82,7 +82,7 @@ If something does not work, that is useful information: open a [vehicle report](
 
 ## Build from source
 
-The source is in the [repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite). You need Rust 1.92 or newer (`rustup`),
+The source is in the [repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite). You need `rustup` (it installs the Rust version pinned in `rust-toolchain.toml` on the first build)
 and a C compiler for the GODIAG GD101's J2534 mode. The vehicle database is in the repository, so there is nothing to generate.
 
 ```

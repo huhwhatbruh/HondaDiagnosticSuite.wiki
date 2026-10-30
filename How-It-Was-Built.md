@@ -1,7 +1,7 @@
 # How it was built
 
 Nobody handed over documentation. Everything here was worked out from Honda's own tool and hardware, then checked by running it,
-not by trusting it. The short list is in the [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#how-it-was-built); this is the long one.
+not by trusting it. The short list is in the [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#how-it-got-here); this is the long one.
 
 ## Honda's tool, read from the inside
 
