@@ -18,13 +18,14 @@ The release build refuses these requests inside the program, whatever it is aske
 - It does **not** run actuator (bi-directional) tests such as fans or clutches.
 - It does **not** write anything: no adaptation resets, no learn values, no calibration, no reflash.
 
-These exist in development and have never been run on a real car. They will not be offered until they have been, with
+These exist in development. Clearing trouble codes has run successfully on a real car from a build from source; the actuator tests
+and the writing functions have never been run on one. None is offered in the release until it has been proven, with
 strict simulators, a confirmation at every step, your VIN matched, and the conditions the original tool checks.
 
 > [!WARNING]
 > **A build from source does not have this guard.** The read-only refusal is part of the release build only. In a build from the
 > source, the code for clearing codes, actuator tests and the writing functions is present and can be used, behind a
-> confirmation at each step. None of it has ever been run on a real car. Do not use it on yours.
+> confirmation at each step. Only clearing codes has been run on a real car; the actuator tests and the writing functions have not. Do not use those on yours.
 
 ## Reading is not free
 

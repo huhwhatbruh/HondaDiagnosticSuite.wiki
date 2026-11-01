@@ -8,8 +8,8 @@ archives, each with a `.sha256` file:
 | Archive | Built on | Runs on |
 |---|---|---|
 | `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 and Arch (CachyOS); Debian 12 and later and Fedora: not tested |
-| `hondascan-<version>-windows-x86_64.zip` | mingw-w64 (cross-built on Linux) | 64-bit Windows 10 or 11, with the desktop app and its Qt libraries. Run under Wine only, not yet on a real Windows machine or a car |
-| `hondascan-<version>-windows-i686.zip` | mingw-w64 (cross-built on Linux) | 32-bit Windows, for 32-bit J2534 DLLs. The command line only, no desktop app (Qt 6 has no 32-bit Windows build). Not yet run on a real Windows machine or a car |
+| `hondascan-<version>-windows-x86_64.zip` | mingw-w64 (cross-built on Linux) | 64-bit Windows 10 or 11, with the desktop app and its Qt libraries. Run on a real Windows machine |
+| `hondascan-<version>-windows-i686.zip` | mingw-w64 (cross-built on Linux) | 32-bit Windows, for 32-bit J2534 DLLs. The command line only, no desktop app (Qt 6 has no 32-bit Windows build). Run on a real Windows machine |
 
 Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system.
 

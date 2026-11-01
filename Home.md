@@ -29,14 +29,8 @@ a health history of your car, with no Wine and no dealer software.
 | **[FAQ](FAQ)** | Short answers |
 | **[Roadmap](Roadmap)** | What comes next |
 
-## At a glance
-
-| | |
-|---|---|
-| **Confirmed on** | 2015 Honda Accord 2.4 (K24W1, CVT) with a GODIAG GD101 in J2534 mode |
-| **Platform** | Linux x86_64; Windows 64-bit and 32-bit (run under Wine only so far) |
-| **Release** | Read-only: scan, codes, live data, history, health report, export |
-| **Source** | Open, GPL-3.0-or-later, vehicle database included: [the repository](https://github.com/huhwhatbruh/HondaDiagnosticSuite) |
+Status, platforms and what is confirmed are in the [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#status). The
+source is open, GPL-3.0-or-later, vehicle database included.
 
 ---
 
