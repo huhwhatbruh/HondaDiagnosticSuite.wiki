@@ -3,7 +3,7 @@
 Order, not dates.
 
 **Done**
-1. **First public release (read-only):** scan, codes, live data, history, health report, export. See the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases).
+1. **First public release:** scan, codes, live data, history, health report, export. See the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases).
 2. **Open source** under the GPL, with the vehicle database included. See [Getting started](Getting-Started#build-from-source).
 3. **A read-only phone gateway** in the source (live data on an iPhone over Wi-Fi or Bluetooth).
 

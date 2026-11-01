@@ -2,30 +2,27 @@
 
 <p align="center"><img src="https://github.com/huhwhatbruh/HondaDiagnosticSuite/wiki/images/front.jpg" alt="Front view of the car model" width="70%"></p>
 
-The goal is that using this tool on your car is no riskier than leaving it plugged in with nothing running.
+Reading is meant to be no riskier than leaving the adapter plugged in with nothing running. The functions that change something are listed below, with what has and has not been tried.
 
-## What the scanner is allowed to send
+## What the program can send
 
-Only a short, fixed list of diagnostic requests: start a standard diagnostic session, keep it alive, read data, read
-trouble codes. Anything else is refused inside the program before it reaches the adapter. Requests are never sent to
-"every control unit at once" except the harmless wake-up probe.
+Reading is the default: start a standard diagnostic session, keep it alive, read data, read trouble codes. Requests are never
+sent to "every control unit at once" except the harmless wake-up probe. Three kinds of request change something in the car, and
+each is allowlisted per system and function, asks for a confirmation every time (a box you tick in the app; `--yes` in the
+command line), and hands control back to the control unit when it ends or fails:
 
-## What the first release does not do
+- **Clearing trouble codes.** One system at a time. It has run successfully on a real car.
+- **Actuator (bi-directional) tests** such as the radiator fan, the A/C compressor clutch and the battery fan, only the tests Honda's
+  own tool defines, with a time limit. **Never run on a real car.**
+- **Writing functions**: the VTC learn, the first stage of the CVT inclination-sensor learn and the instrument cluster's
+  maintenance resets, only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
 
-The release build refuses these requests inside the program, whatever it is asked: it does not send them, and the app does not show the buttons for them.
-
-- It does **not** clear trouble codes.
-- It does **not** run actuator (bi-directional) tests such as fans or clutches.
-- It does **not** write anything: no adaptation resets, no learn values, no calibration, no reflash.
-
-These exist in development. Clearing trouble codes has run successfully on a real car from a build from source; the actuator tests
-and the writing functions have never been run on one. None is offered in the release until it has been proven, with
-strict simulators, a confirmation at every step, your VIN matched, and the conditions the original tool checks.
+Everything else, including reflash, is refused inside the program before it reaches the adapter.
 
 > [!WARNING]
-> **A build from source does not have this guard.** The read-only refusal is part of the release build only. In a build from the
-> source, the code for clearing codes, actuator tests and the writing functions is present and can be used, behind a
-> confirmation at each step. Only clearing codes has been run on a real car; the actuator tests and the writing functions have not. Do not use those on yours.
+> Only clearing codes has been run on a real car. Do not use the actuator tests or the writing functions on yours until someone
+> has reported them working on a car like it. They are checked against simulated control units that are stricter than the real
+> ones, not against hardware.
 
 ## Reading is not free
 

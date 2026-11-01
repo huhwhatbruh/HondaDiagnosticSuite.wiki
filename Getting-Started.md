@@ -90,4 +90,4 @@ cd hondascan && cargo build --release                                 # also bui
 cd hondascan-gui && cargo run --release                               # the desktop app
 ```
 
-A build from source is not the read-only release: see [Safety](Safety).
+What the program can send to a car, and what has been tried on one: see [Safety](Safety).
