@@ -24,6 +24,17 @@ Everything else, including reflash, is refused inside the program before it reac
 > has reported them working on a car like it. They are checked against simulated control units that are stricter than the real
 > ones, not against hardware.
 
+## The phone gateway
+
+The backend can serve a phone (`HONDASCAN_PHONE=address:port`; it is off unless you set that). It is not read-only: with the
+pairing code a phone can start the actuator tests and the writing functions, each still needing its confirmation and the same
+checks as on the desktop. Clearing codes from the phone is answered only on a simulated car for now.
+
+> [!WARNING]
+> The pairing code is four letters and crosses Wi-Fi and Bluetooth unencrypted. Anyone who can listen on that network, or is in
+> Bluetooth range, can read it and use everything the phone can. Use the gateway only on a network you control, and set
+> `HONDASCAN_PHONE_BLE=off` if you do not need Bluetooth.
+
 ## Reading is not free
 
 A diagnostic tool still shares the bus with your car. Keep the car stationary while scanning, keep the battery healthy, and
@@ -31,7 +42,7 @@ do not unplug the adapter mid-scan. If the dash shows a warning that was not the
 
 ## Your data
 
-Nothing leaves your machine: the tool sends nothing anywhere except to your adapter.
+Nothing leaves your machine: the tool sends nothing anywhere except to your adapter, and to your phone when you turn the phone gateway on.
 
 > [!WARNING]
 > Use at your own risk, on your own vehicle.
