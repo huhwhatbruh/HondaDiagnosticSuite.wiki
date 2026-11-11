@@ -11,7 +11,8 @@ sent to "every control unit at once" except the harmless wake-up probe. Three ki
 each is allowlisted per system and function, asks for a confirmation every time (a box you tick in the app; `--yes` in the
 command line), and hands control back to the control unit when it ends or fails:
 
-- **Clearing trouble codes.** One system at a time. It has run successfully on a real car.
+- **Clearing trouble codes.** One system at a time. It has run successfully on a real car. On a K-line system (`kwp clear`, command
+  line only) the request bytes are the ISO 14230-3 forms, which are not confirmed against Honda's tool, and it has never been run on a car.
 - **Actuator (bi-directional) tests** such as the radiator fan, the A/C compressor clutch and the battery fan, only the tests Honda's
   own tool defines, with a time limit. **Never run on a real car.**
 - **Writing functions**: the VTC learn, the first stage of the CVT inclination-sensor learn and the instrument cluster's

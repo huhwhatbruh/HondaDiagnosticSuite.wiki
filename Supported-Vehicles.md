@@ -5,12 +5,14 @@
 > [!IMPORTANT]
 > **Untested is not the same as unsupported.** The scanner finds control units by asking for them, so many cars may work.
 
-"Confirmed" means it was run on a real car and the results were checked. Everything else is **untested**, not unsupported:
+"Confirmed" means it was run on a real car and the results were checked; "Partial" means some systems were read and others were not. Everything else is **untested**, not unsupported:
 the scanner discovers control units by asking for them, so many cars may work. Reports fill this table in.
 
 | Vehicle | Engine | Adapter | What works | Status |
 |---|---|---|---|---|
 | 2015 Honda Accord | 2.4 L (K24W1), CVT | GODIAG GD101, J2534 mode | Scan (engine/CVT, SRS, meter), trouble codes, freeze frame, emissions readiness, live data, recorded drives | **Confirmed** |
+| 2021 Honda Civic | | ELM327 | Power steering, airbags, instrument cluster, camera and gateway were read (version 0.5.0). Engine, transmission and ABS failed with `BUFFER FULL`: their trouble-code lists are long and the adapter could not keep up. A retry with slower flow control went into 0.5.1; it has not been re-tested on that car | **Partial** |
+| 2019 Honda Civic Sport Plus | 1.5 L, manual (EU) | ELM327 (Bluetooth) | Some of the data was read (version 0.3.1), not all. A fix for damaged multi-frame replies on ELM327 went into 0.4.0; it has not been re-tested on that car | **Partial** |
 | Other Hondas on CAN | | | | untested |
 | Older Hondas on K-line (before about 2008) | | ELM327 (`elm-obd`) | Generic OBD-II (trouble codes, VIN, live engine data) is implemented and has run only against a simulator; Honda-specific K-line systems are not complete | untested |
 
