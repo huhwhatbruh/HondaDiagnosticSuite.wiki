@@ -5,6 +5,7 @@
 - [Supported vehicles](Supported-Vehicles)
 - [Adapters](Adapters)
 - [Safety](Safety)
+- [Privacy](Privacy)
 - [How it was built](How-It-Was-Built)
 
 **Help out**

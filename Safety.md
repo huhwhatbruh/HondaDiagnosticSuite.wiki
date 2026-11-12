@@ -44,7 +44,7 @@ do not unplug the adapter mid-scan. If the dash shows a warning that was not the
 
 ## Your data
 
-Nothing leaves your machine: the tool sends nothing anywhere except to your adapter, and to your phone when you turn the phone gateway on.
+Nothing leaves your machine except what you choose to share: see [Privacy](Privacy).
 
 > [!WARNING]
 > Use at your own risk, on your own vehicle.
