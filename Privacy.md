@@ -30,7 +30,7 @@ second line, every text in it is also scrubbed of anything shaped like a VIN, yo
 ## How often
 
 After each scan on a real adapter has ended, when the report differs from the last one sent (the same report is never sent
-twice). The app does it by itself; there is no popup each time.
+twice), and at most five a day. The app does it by itself; there is no popup each time.
 
 ## Where it goes
 
