@@ -11,6 +11,7 @@ You can read exactly what would be sent before you decide: "See the exact report
 
 | Item | Detail |
 |---|---|
+| Errors | the errors the app ran into (the last ones, up to 20 different ones): what it was doing, the adapter type, the error message with your port name, folders and any VIN taken out, and how many times it happened. No dates. |
 | The car | maker, model, year and plant, taken from the VIN. Never the check digit or the serial part, so the car cannot be looked up from it. |
 | Control units | which ones answered, with their ids and part numbers |
 | Trouble codes | code, failure type, its description, system, kind, how many sessions it showed in. No dates. |
@@ -18,7 +19,7 @@ You can read exactly what would be sent before you decide: "See the exact report
 | Software | app version, operating system, CPU architecture |
 | An install id | a random 128-bit number made when you press Share and thrown away when you turn sharing off |
 
-Sessions on the simulated car are never included, and nothing is sent until a scan on a real adapter has finished.
+Sessions and errors with the simulated car are never included. Nothing is sent until the app has run into an error or a scan on a real adapter has finished.
 
 ## What is never sent
 
@@ -29,13 +30,16 @@ second line, every text in it is also scrubbed of anything shaped like a VIN, yo
 
 ## How often
 
-After each scan on a real adapter has ended, when the report differs from the last one sent (the same report is never sent
-twice), and at most five a day. The app does it by itself; there is no popup each time.
+Only when there is something new: an error the app has not reported yet, or a car model that worked on your operating system
+and adapter type for the first time. Another scan of a car already reported, or the same error again, sends nothing. At most
+five a day. The app does it by itself; there is no popup each time.
 
 ## Where it goes
 
 To a small collector (its source is in the repository, `hondascan/collector/`, so what it keeps can be checked): a Cloudflare Worker that checks the report has
-exactly the expected shape and stores it in a private bucket, one file per install. It has no way to read anything back, holds no
+exactly the expected shape and stores it in a private bucket, one file per install. A report with no errors is kept only the
+first time anyone sends that car model on that operating system and adapter type; the collector notes that combination (car
+model, operating system, adapter type, the day; no install id) and drops later ones. It has no way to read anything back, holds no
 password or key, never looks at the sender's address, and has logging switched off. The bucket is not public. Cloudflare carries
 the connection as it does for any website it hosts, so Cloudflare, like any host, handles your network address in transit; the
 project does not store it.
@@ -47,6 +51,7 @@ shared.
 
 ## How long, and deleting it
 
-Reports are kept for 12 months, then deleted automatically. Turning sharing off deletes your install id from your computer. To
+Reports are kept for 12 months, then deleted automatically. The notes of which car models worked on which platforms hold
+nothing about you and are kept. Turning sharing off deletes your install id from your computer. To
 have reports already sent removed, open an issue and say so; the install id is in `sharing.json` in your data folder (note it before
 turning sharing off) and the file under that id is deleted.
