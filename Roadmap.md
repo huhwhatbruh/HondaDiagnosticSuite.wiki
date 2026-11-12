@@ -13,5 +13,8 @@ Order, not dates.
 6. **Older Hondas on K-line.** Generic OBD-II for cars before about 2008 shipped in 0.1.3 (`elm-obd`, see [Getting started](Getting-Started#cars-before-about-2008)); it has only run against a simulator, so the first report from a real car is what is needed. Honda's own older protocol has no driver yet.
 7. **Other platforms.** Windows shipped in 0.2.0; both builds (the 64-bit one and the 32-bit one, 0.3.1, for 32-bit J2534 DLLs) have since run on a real Windows machine, one of them against a car. More adapters and cars are still welcome. macOS is untried: the source has a build for Apple silicon that has never been started on a Mac, and no release archive yet.
 8. **Actuator tests and writing functions on a real car.** They are in the release since 0.5.0, behind the safeguards in [Safety](Safety), but only clearing codes has run on a car; the rest waits for a first report.
+9. **Program reflash.** The unlock/erase/transfer sequence is in the source since 0.6.0, checked against a simulated control
+   unit only. No command reaches it yet, and it needs a verified backup of the engine computer's program -- none exists for
+   any car yet -- before it goes near one.
 
 This page will change as reports come in.
