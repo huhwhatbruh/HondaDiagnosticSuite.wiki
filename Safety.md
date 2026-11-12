@@ -18,9 +18,8 @@ command line), and hands control back to the control unit when it ends or fails:
 - **Writing functions**: the VTC learn, the first stage of the CVT inclination-sensor learn and the instrument cluster's
   maintenance resets, only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
 
-Everything else is refused inside the program before it reaches the adapter. Reflashing the engine computer has an unlock,
-erase and transfer sequence in the source as of this release, checked only against a simulated control unit; no command
-reaches it yet, and nothing has been sent to a real one.
+Everything else is refused inside the program before it reaches the adapter. hondascan does not reprogram control units: it
+never enters the programming session or sends a program download.
 
 > [!WARNING]
 > Only clearing codes has been run on a real car. Do not use the actuator tests or the writing functions on yours until someone
