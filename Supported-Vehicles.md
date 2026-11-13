@@ -1,9 +1,7 @@
 # Supported vehicles
 
-<p align="center"><img src="https://github.com/huhwhatbruh/HondaDiagnosticSuite/wiki/images/top.jpg" alt="Top view of the car model" width="100%"></p>
-
 > [!IMPORTANT]
-> **Untested is not the same as unsupported.** The scanner finds control units by asking for them, so many cars may work.
+> **Untested is not the same as unsupported.** The scanner finds control units by asking for them, so many cars will work.
 
 "Confirmed" means it was run on a real car and the results were checked; "Partial" means some systems were read and others were not. Everything else is **untested**, not unsupported:
 the scanner discovers control units by asking for them, so many cars may work. Reports fill this table in.
