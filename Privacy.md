@@ -1,7 +1,7 @@
 # Privacy
 
 Sharing is **off until you answer the question the app asks the first time you open it**, and you can change the answer at any
-time (the "Share car details" box in the sidebar). Closing the question
+time with `hondascan share on` or `hondascan share off` (`hondascan share status` shows the current answer). Closing the question
 without pressing Share counts as No thanks. Nothing else in the program sends anything anywhere except to your adapter, and to
 your phone when you turn the phone gateway on.
 
