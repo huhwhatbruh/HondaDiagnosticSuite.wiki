@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="https://github.com/huhwhatbruh/HondaDiagnosticSuite/wiki/images/spin-banner.gif" alt="Rotating wireframe car" width="100%">
-</p>
-
 # Honda Diagnostic Suite
 
 **An open, native diagnostic tool for Honda vehicles, for Linux and Windows.** Read trouble codes and live data, record every drive and keep
