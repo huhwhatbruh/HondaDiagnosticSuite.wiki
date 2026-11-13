@@ -16,7 +16,7 @@ command line), and hands control back to the control unit when it ends or fails:
 - **Actuator (bi-directional) tests** such as the radiator fan, the A/C compressor clutch and the battery fan, only the tests Honda's
   own tool defines, with a time limit. **Never run on a real car.**
 - **Writing functions**: the VTC learn, the first stage of the CVT inclination-sensor learn and the instrument cluster's
-  maintenance resets, only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
+  maintenance resets and the brake pad maintenance mode of an electric parking brake in the VSA/ABS unit (enter and leave), only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
 
 Everything else is refused inside the program before it reaches the adapter. hondascan does not reprogram control units: it
 never enters the programming session or sends a program download.
