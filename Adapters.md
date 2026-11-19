@@ -41,7 +41,7 @@ who ran it on a 2018 Fit/Jazz with an XHorse MVCI PRO J2534 clone, on a Mac. Not
 ## macOS
 
 0.8.0 lists USB serial ports on a Mac (`ioreg`, the `/dev/cu.*` callout device, with the same vendor id, product id and product name
-Linux gives), so a plugged-in cable can be picked. Contributed by [@Oddiesea](https://github.com/Oddiesea). The macOS archive (`hondascan-0.8.0-darwin-aarch64.tar.gz`, Apple silicon) is new in 0.8.0 and has not been started on a Mac yet; the contributor's run was a source build.
+Linux gives), so a plugged-in cable can be picked. Contributed by [@Oddiesea](https://github.com/Oddiesea). The macOS archive (`hondascan-<version>-macos.tar.gz`, Apple silicon) is new in 0.8.0 and has not been started on a Mac yet; the contributor's run was a source build.
 
 ## Cheap ELM327 clones
 
