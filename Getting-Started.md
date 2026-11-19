@@ -10,10 +10,13 @@ archives:
 | `hondascan-<version>-linux-x86_64.tar.gz` | Ubuntu 22.04 (glibc 2.35) | Any Linux x86_64 with glibc 2.35 or newer. Tested on Ubuntu 22.04 and Arch (CachyOS); Debian 12 and later and Fedora: not tested |
 | `hondascan-<version>-windows-x86_64.zip` | mingw-w64 (cross-built on Linux) | 64-bit Windows 10 or 11, with the desktop app and its Qt libraries. Run on a real Windows machine |
 | `hondascan-<version>-windows-i686.zip` | mingw-w64 (cross-built on Linux) | 32-bit Windows, for 32-bit J2534 DLLs. The command line only, no desktop app (Qt 6 has no 32-bit Windows build). Run on a real Windows machine |
+| `hondascan-<version>-darwin-aarch64.tar.gz` | clang and lld on Linux (cross-built) | macOS 12 or newer on Apple silicon, with the desktop app (`Hondascan.app`) and its Qt. **Not started on a Mac yet**; checked by structure only |
 
 Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower number, the program will not run on that system.
 
 **Windows:** unzip the archive anywhere and run `hondascan-gui.exe` (the 64-bit archive only), or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. The 64-bit archive loads only 64-bit J2534 DLLs; for a 32-bit one use the `windows-i686` archive. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
+
+**macOS (Apple silicon):** unpack it (double-click the `.tar.gz`, or `tar xzf` it), then right-click `Hondascan.app` and choose Open the first time: it is signed ad hoc and not notarized, so macOS asks before it starts. The command line is inside, in `Hondascan.app/Contents/MacOS/hondascan`. A USB cable shows up as `/dev/cu.usbserial-...` (the app's adapter list finds it; `hondascan ports` lists them). This archive has never been run on a Mac, so tell us what happens.
 
 Unpack on Linux (use the file names you downloaded):
 
