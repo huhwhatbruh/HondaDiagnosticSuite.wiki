@@ -20,6 +20,6 @@ history of your car.
 
 **Do I have to install drivers?** No driver package. USB adapters need the udev rule from the archive, and the GODIAG GD101 in J2534 mode needs a C compiler installed once. Details are in [Getting started](Getting-Started).
 
-**Windows or macOS?** Windows: yes, `hondascan-<version>-windows-x86_64.zip` (64-bit, since 0.2.0) or `hondascan-<version>-windows-i686.zip` (32-bit, since 0.3.1, for 32-bit J2534 DLLs; the command line only, without the desktop app). Both have run on a real Windows machine, one of them against a car. Reports are welcome. Setup (COM ports, J2534 drivers, SmartScreen) is in [Getting started](Getting-Started#1-download). SocketCAN is Linux only. macOS: there is no macOS archive; the source has a build for Apple silicon that has never been started on a Mac.
+**Windows or macOS?** Windows: yes, `hondascan-<version>-windows-x86_64.zip` (64-bit, since 0.2.0) or `hondascan-<version>-windows-i686.zip` (32-bit, since 0.3.1, for 32-bit J2534 DLLs; the command line only, without the desktop app). Both have run on a real Windows machine, one of them against a car. Reports are welcome. Setup (COM ports, J2534 drivers, SmartScreen) is in [Getting started](Getting-Started#1-download). SocketCAN is Linux only. macOS: there is no macOS archive. A contributor built it from source on a Mac (0.8.0), listed the USB serial ports and ran an XHorse M-VCI against a car; see [Adapters](Adapters#macos). An ELM327 on a Mac is untried.
 
 **Is this from Honda?** No. It is an independent project.
