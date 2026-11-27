@@ -40,7 +40,7 @@ C library with a message filter, so a bug in the filter shows up on the bench.
 
 ## The database
 
-182 systems, 36,000 trouble codes, 35,397 help texts, 16,031 ECU identifiers, 25,882 CAN signal definitions and 3,607 unit
+182 systems, 36,000 trouble codes, 35,397 help texts, 16,031 ECU identifiers, 25,833 CAN signal definitions and 3,607 unit
 converters. Every converter was run against Honda's own conversion code on 12 to 20 inputs each: 67,553 runs, 0 mismatches,
 not a single bit different.
 
