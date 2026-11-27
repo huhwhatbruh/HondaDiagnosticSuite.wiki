@@ -1,6 +1,6 @@
 # Honda Diagnostic Suite
 
-**An open, native diagnostic tool for Honda vehicles, for Linux, Windows and macOS (the macOS build is new, not yet run on a Mac).** Read trouble codes and live data, record every drive and keep
+**An open, native diagnostic tool for Honda vehicles, for Linux, Windows and macOS.** Read trouble codes and live data, record every drive and keep
 a health history of your car, with no Wine and no dealer software.
 
 > [!NOTE]
