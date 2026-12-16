@@ -2,8 +2,9 @@
 
 ## 1. Download
 
-Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has three
-archives:
+Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has archives for
+Linux and Windows, and, when the release built one, macOS (if the latest release has no macOS archive, the
+previous release on the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases) has it):
 
 | Archive | Built on | Runs on |
 |---|---|---|
@@ -16,7 +17,7 @@ Not sure? Run `ldd --version`: 2.35 or higher runs it. If it prints a lower numb
 
 **Windows:** unzip the archive anywhere and run `hondascan-gui.exe` (the 64-bit archive only), or `hondascan.exe` from a terminal. Serial and ELM327 adapters (USB, or Bluetooth once paired) work through their COM port, for example `hondascan.exe -a elm:COM5 scan`. J2534 devices, the GD101 included, need the maker's driver package, which registers the J2534 DLL; `-a gd101-j2534` or `-a j2534:NAME` finds it. The 64-bit archive loads only 64-bit J2534 DLLs; for a 32-bit one use the `windows-i686` archive. The `.exe` files are not code-signed, so Windows SmartScreen may warn the first time: choose **More info**, then **Run anyway**. The sections below about udev, the C compiler, the serial group and SocketCAN are Linux only.
 
-**macOS (Apple silicon):** unpack it (double-click the `.tar.gz`, or `tar xzf` it), then right-click `Hondascan.app` and choose Open the first time: it is signed ad hoc and not notarized, so macOS asks before it starts. The command line is inside, in `Hondascan.app/Contents/MacOS/hondascan`. A USB cable shows up as `/dev/cu.usbserial-...` (the app's adapter list finds it; `hondascan ports` lists them). This archive has never been run on a Mac, so tell us what happens.
+**macOS (Apple silicon):** unpack it (double-click the `.tar.gz`, or `tar xzf` it), then right-click `Hondascan.app` and choose Open the first time: it is signed ad hoc and not notarized, so macOS asks before it starts. The command line is inside, in `Hondascan.app/Contents/MacOS/hondascan`. A USB cable shows up as `/dev/cu.usbserial-...` (the app's adapter list finds it; `hondascan ports` lists them). It has run on Macs with an ELM327 and with an XHorse M-VCI, by users' reports; more reports (and adapters above 230400 baud) are welcome.
 
 Unpack on Linux (use the file names you downloaded):
 

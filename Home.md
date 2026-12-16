@@ -5,7 +5,7 @@ a health history of your car, with no Wine and no dealer software.
 
 > [!NOTE]
 > The [README](https://github.com/huhwhatbruh/HondaDiagnosticSuite#readme) has the short version, including what is done and
-> what has only run on simulators. Pages marked **to be written** are placeholders.
+> what has only run on simulators.
 
 ## Start here
 

@@ -7,8 +7,7 @@ Scanning and reading are harmless, and a report either way helps.
 
 **Can it clear my check-engine light?** Yes. Clearing codes is in the release, one system at a time, behind a confirmation, and it has run on a car. See [Safety](Safety).
 
-**Can it tune or reflash my ECU?** No, and that is not a goal. The focus is reliability, diagnosis and keeping a health
-history of your car.
+**Can it tune or reflash my ECU?** No — the releases do not include tuning or reflashing. The focus is reliability, diagnosis and keeping a health history of your car.
 
 **Is it free?** Yes.
 

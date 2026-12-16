@@ -47,4 +47,15 @@ Linux gives), so a plugged-in cable can be picked. Contributed by [@Oddiesea](ht
 
 They often work but are the least predictable; a clone that cannot do flow control may need a retry. Report what you see.
 
-**To be written:** a per-adapter table of tested units, firmware versions and quirks.
+## Tested units
+
+What has actually run on a car, from the confirmed car and vehicle reports:
+
+| Adapter | Where it ran | Result |
+|---|---|---|
+| GODIAG GD101, J2534 mode | 2015 Accord (Linux), 2014 Odyssey (Linux) | Confirmed; ABS/VSA and EPS stayed silent on both |
+| XHorse M-VCI (Mini-VCI) | 2018 Fit/Jazz (macOS) | Working with `mvci`; see above |
+| ELM327 (USB and Bluetooth, several units) | 2015 Accord (macOS), 2018 CR-V (Linux), 2018 Fit/Jazz and 2022 Civic (macOS), 2019 Civic and 2021 Civic | Worked; the 2021 Civic's long code lists hit `BUFFER FULL` before the retry added in 0.5.1 (not re-tested since) |
+
+SocketCAN, slcan, J2534 libraries and `elm-obd` have been exercised against simulators only. If you try one, a vehicle report
+with the adapter name and firmware version helps.
