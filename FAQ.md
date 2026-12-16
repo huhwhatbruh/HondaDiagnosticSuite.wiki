@@ -7,7 +7,7 @@ Scanning and reading are harmless, and a report either way helps.
 
 **Can it clear my check-engine light?** Yes. Clearing codes is in the release, one system at a time, behind a confirmation, and it has run on a car. See [Safety](Safety).
 
-**I cleared my codes and they came back straight away. Did the clear work?** If `hondascan` printed "DTCs cleared", the module accepted the clear. A code can be set again at once when the fault that causes it is still there (the camera aiming codes such as B2A60-99 do this until the camera is aimed; clearing codes does not start an aiming routine). Clearing a code repairs nothing: check again with `hondascan -a <adapter> dtc <system>` after a drive. The command line re-reads the system right after a clear and says when a code is already back (next release after 0.9.0).
+**I cleared my codes and they came back straight away. Did the clear work?** If `hondascan` printed "DTCs cleared", the module accepted the clear. A code can be set again at once when the fault that causes it is still there (the camera aiming codes such as B2A60-99 do this until the camera is aimed; clearing codes does not start an aiming routine). Clearing a code repairs nothing: check again with `hondascan -a <adapter> dtc <system>` after a drive. The command line re-reads the system right after a clear and says when a code is already back (added in 0.9.1; on 0.9.0 run `dtc` to check).
 
 **Can it tune or reflash my ECU?** No — the releases do not include tuning or reflashing. The focus is reliability, diagnosis and keeping a health history of your car.
 

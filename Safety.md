@@ -11,7 +11,7 @@ sent to "every control unit at once" except the harmless wake-up probe. Three ki
 each is allowlisted per system and function, asks for a confirmation every time (a box you tick in the app; `--yes` in the
 command line), and hands control back to the control unit when it ends or fails:
 
-- **Clearing trouble codes.** One system at a time. It has run successfully on a real car. A clear removes the stored code, not the cause: if the fault is still present the module can set the code again at once (camera aiming codes, for example), so check with `dtc` after a clear; the command line also re-reads the system right after a clear and says when a code is already back (next release after 0.9.0). On a K-line system (`kwp clear`, command
+- **Clearing trouble codes.** One system at a time. It has run successfully on a real car. A clear removes the stored code, not the cause: if the fault is still present the module can set the code again at once (camera aiming codes, for example), so check with `dtc` after a clear; the command line also re-reads the system right after a clear and says when a code is already back (added in 0.9.1; on 0.9.0 run `dtc` to check). On a K-line system (`kwp clear`, command
   line only) the request bytes are the ISO 14230-3 forms, which are not confirmed against Honda's tool, and it has never been run on a car.
 - **Actuator (bi-directional) tests** such as the radiator fan, the A/C compressor clutch and the battery fan, only the tests Honda's
   own tool defines, with a time limit. **Never run on a real car.**
