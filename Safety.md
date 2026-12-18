@@ -15,8 +15,13 @@ command line), and hands control back to the control unit when it ends or fails:
   line only) the request bytes are the ISO 14230-3 forms, which are not confirmed against Honda's tool, and it has never been run on a car.
 - **Actuator (bi-directional) tests** such as the radiator fan, the A/C compressor clutch and the battery fan, only the tests Honda's
   own tool defines, with a time limit. **Never run on a real car.**
-- **Writing functions**: the VTC learn, the first stage of the CVT inclination-sensor learn and the instrument cluster's
-  maintenance resets and the brake pad maintenance mode of an electric parking brake in the VSA/ABS unit (enter and leave), only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
+- **Writing functions**: the VTC learn, the CVT inclination-sensor learn (all stages), the instrument cluster's
+  maintenance resets (items A and 1-7) and the brake pad maintenance mode of an electric parking brake in the VSA/ABS
+  unit (enter and leave), only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
+- **Immobilizer/key functions in the source only**: `hondascan immobi list|read|run` covers the IMM3 queries and the
+  Add 1 Key / Rewrite Keys / All Keys Lost learning flow against the offline simulator and a strict fake, over a serial
+  K-line cable or a J2534-2 `HONDA_DIAGH` device. The public source carries no seed/key calculation, so unlocking is
+  unavailable in a build from this source. **Never run on a real car.**
 
 Everything else is refused inside the program before it reaches the adapter. hondascan does not reprogram control units: it
 never enters the programming session or sends a program download.
