@@ -46,8 +46,10 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   fields (16/49/67 °C in the GitHub issue #20 thermal captures), printing `ATF temperature: ... degC (sensor ... V)` and an
   unverified `Vehicle speed: ... km/h` from `0x21` VSP. Default PPIDs are `00,21,B5,B6`; `--cycles N --interval-ms MS` polls
   repeatedly for warm-up checks; `--info72` reads the captured `45 07 72 <ppid> <psn> <bytes> <checksum>` form. `0x71`,
-  `0xE2` and the neighboring `0x22`/`0x72`/`0x25`/`0x75` HDS layouts stay marked unverified, `0xC5` is raw-only, and only
-  `45 05 71` / `45 07 72` read frames are built. These tools have only run against simulators/fakes, never on a car.
+  `0xE2` and the neighboring `0x22`/`0x72`/`0x25`/`0x75` HDS layouts stay marked unverified, as do the speed/gear
+  candidate `0x60`/`0x61`/`0x62` layouts (VNC/VNM km/h, NEW/Nc/NM RPM, shift state SO, drive position ATPDRV); `0xC5` is
+  raw-only, and only `45 05 71` / `45 07 72` read frames are built. These tools have only run against simulators/fakes,
+  never on a car.
 
 ## XHorse M-VCI (Mini-VCI)
 
