@@ -34,11 +34,12 @@ unplug and replug it before using it here.
 Two probe binaries speak Honda's older DIAG-H K-line framing over a USB-to-K-line serial cable (not an ELM327):
 
 - `diagh-session PORT ROW [--log FILE]` wakes a row, sends one keep-awake and stops it (9600 8N1; rows 1, 2, 3, 13, 14, 17 and 133).
-- `pat-session PORT [--ppid 00,B5,B6] [--all] [--baud 10400] [--log FILE] [--json]` is a read-only PAT (A/T, row 133) INFO71
-  probe. HDS configures PAT as ISO_K at 10400 baud; it separately decodes the HDS EAT-P018 (`28030*0100`) signals on PPIDs `0xB5`/`0xB6`
-  and the observed `0x21` ATF temperature fields (16/49/67 °C in the GitHub issue #20 thermal captures). `0x71` and `0xE2` stay marked
-  unverified, `0xC5` is raw-only, and only `45 05 71 <ppid> <checksum>` read frames are built. Both probes have only run against
-  simulators/fakes, never on a car.
+- `pat-session PORT [--ppid 00,21,B5,B6] [--all] [--baud 10400] [--cycles N] [--interval-ms MS] [--log FILE] [--json]` is a
+  read-only PAT (A/T, row 133) INFO71 probe. HDS configures PAT as ISO_K at 10400 baud; it separately decodes the HDS EAT-P018
+  (`28030*0100`) signals on PPIDs `0xB5`/`0xB6` and the observed `0x21` ATF temperature fields (16/49/67 °C in the GitHub issue #20
+  thermal captures), printing the temperature as `ATF temperature: ... degC (sensor ... V)`. Default PPIDs are `00,21,B5,B6`;
+  `--cycles N --interval-ms MS` polls repeatedly for warm-up checks. `0x71` and `0xE2` stay marked unverified, `0xC5` is raw-only,
+  and only `45 05 71 <ppid> <checksum>` read frames are built. Both probes have only run against simulators/fakes, never on a car.
 
 ## XHorse M-VCI (Mini-VCI)
 
