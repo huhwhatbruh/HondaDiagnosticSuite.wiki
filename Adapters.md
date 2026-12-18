@@ -39,12 +39,15 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   pending record's VIN through the PCM, sends HDS's Cancellation and row-17 stop, and clears an interrupted write's
   pending record. The public source carries no seed/key calculation, so real-car unlocking is unavailable; it has only
   run against the simulator/fake, never on a car.
-- `pat-session PORT [--ppid 00,21,B5,B6] [--all] [--baud 10400] [--cycles N] [--interval-ms MS] [--log FILE] [--json]` is a
-  read-only PAT (A/T, row 133) INFO71 probe. HDS configures PAT as ISO_K at 10400 baud; it separately decodes the HDS EAT-P018
-  (`28030*0100`) signals on PPIDs `0xB5`/`0xB6` and the observed `0x21` ATF temperature fields (16/49/67 °C in the GitHub issue #20
-  thermal captures), printing the temperature as `ATF temperature: ... degC (sensor ... V)`. Default PPIDs are `00,21,B5,B6`;
-  `--cycles N --interval-ms MS` polls repeatedly for warm-up checks. `0x71` and `0xE2` stay marked unverified, `0xC5` is raw-only,
-  and only `45 05 71 <ppid> <checksum>` read frames are built. These tools have only run against simulators/fakes, never on a car.
+- `pat-session PORT [--ppid 00,21,B5,B6] [--info72 PPID:PSN:BYTES[,..]] [--all] [--baud 10400] [--cycles N] [--interval-ms MS]
+  [--log FILE] [--json]` is a read-only PAT (A/T, row 133) INFO71/INFO72 probe. HDS configures PAT as ISO_K at 10400 baud; it
+  separately decodes the HDS EAT-P018 (`28030*0100`) signals on PPIDs `0xB5`/`0xB6`, a derived P/R/N/D/2/1 `Gear selector` line
+  from B5's switch/indicator names (Park capture-confirmed; selector sweep pending), and the observed `0x21` ATF temperature
+  fields (16/49/67 °C in the GitHub issue #20 thermal captures), printing `ATF temperature: ... degC (sensor ... V)` and an
+  unverified `Vehicle speed: ... km/h` from `0x21` VSP. Default PPIDs are `00,21,B5,B6`; `--cycles N --interval-ms MS` polls
+  repeatedly for warm-up checks; `--info72` reads the captured `45 07 72 <ppid> <psn> <bytes> <checksum>` form. `0x71` and
+  `0xE2` stay marked unverified, `0xC5` is raw-only, and only `45 05 71` / `45 07 72` read frames are built. These tools have
+  only run against simulators/fakes, never on a car.
 
 ## XHorse M-VCI (Mini-VCI)
 
