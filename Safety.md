@@ -18,7 +18,7 @@ command line), and hands control back to the control unit when it ends or fails:
 - **Writing functions**: the VTC learn, the CVT inclination-sensor learn (all stages), the instrument cluster's
   maintenance resets (items A and 1-7) and the brake pad maintenance mode of an electric parking brake in the VSA/ABS
   unit (enter and leave), only the functions Honda's own tool defines, with the old value read first. **Never run on a real car.**
-- **Immobilizer/key functions in the source only**: `hondascan immobi list|read|run` covers the IMM3 queries and the
+- **Immobilizer/key functions in the source only**: `hondascan immobi list|read|run|recover` covers the IMM3 queries and the
   Add 1 Key / Rewrite Keys / All Keys Lost learning flow against the offline simulator and a strict fake, over a serial
   K-line cable or a J2534-2 `HONDA_DIAGH` device. The public source carries no seed/key calculation, so unlocking is
   unavailable in a build from this source. **Never run on a real car.**

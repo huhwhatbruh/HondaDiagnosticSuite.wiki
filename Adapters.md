@@ -34,9 +34,11 @@ unplug and replug it before using it here.
 The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line framing over a USB-to-K-line serial cable (not an ELM327), or a J2534-2 `HONDA_DIAGH` device for `immobi`:
 
 - `diagh-session PORT ROW [--log FILE]` wakes a row, sends one keep-awake and stops it (9600 8N1; rows 1, 2, 3, 14, 17 and 133; row 13 is refused, since one command byte there both reads and clears).
-- `hondascan immobi list|read KEY|run KEY --port PORT|j2534:LIB|sim` covers the IMM3 immobilizer/key functions on the same
-  DIAG-H link (row 17, module 0xD8), with a strict offline simulator for `--port sim`. The public source carries no seed/key
-  calculation, so real-car unlocking is unavailable; it has only run against the simulator/fake, never on a car.
+- `hondascan immobi list|read KEY|run KEY|recover --port PORT|j2534:LIB|sim` covers the IMM3 immobilizer/key functions on
+  the same DIAG-H link (row 17, module 0xD8), with a strict offline simulator for `--port sim`. `recover` verifies the
+  pending record's VIN through the PCM, sends HDS's Cancellation and row-17 stop, and clears an interrupted write's
+  pending record. The public source carries no seed/key calculation, so real-car unlocking is unavailable; it has only
+  run against the simulator/fake, never on a car.
 - `pat-session PORT [--ppid 00,21,B5,B6] [--all] [--baud 10400] [--cycles N] [--interval-ms MS] [--log FILE] [--json]` is a
   read-only PAT (A/T, row 133) INFO71 probe. HDS configures PAT as ISO_K at 10400 baud; it separately decodes the HDS EAT-P018
   (`28030*0100`) signals on PPIDs `0xB5`/`0xB6` and the observed `0x21` ATF temperature fields (16/49/67 °C in the GitHub issue #20
