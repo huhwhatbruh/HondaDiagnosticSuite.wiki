@@ -7,7 +7,7 @@ Reading is meant to be no riskier than leaving the adapter plugged in with nothi
 ## What the program can send
 
 Reading is the default: start a standard diagnostic session, keep it alive, read data, read trouble codes. Requests are never
-sent to "every control unit at once" except the harmless wake-up probe. Three kinds of request change something in the car, and
+sent to "every control unit at once" except the harmless wake-up probe. Four kinds of request change something in the car, and
 each is allowlisted per system and function, asks for a confirmation every time (a box you tick in the app; `--yes` in the
 command line), and hands control back to the control unit when it ends or fails:
 
