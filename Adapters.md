@@ -44,7 +44,8 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   `--iso9141-init` (Linux only) performs ISO 9141-2's 5-baud slow init at 0x33 (serial break, 0x55 / key bytes 08 08 or
   94 94 / ~KB2 / 0xCC) and skips the HDS row-133 wake blob for dumb VAG KKL cables; mock-tested only, never on a cable. HDS configures PAT as ISO_K at 10400 baud; it
   separately decodes the HDS EAT-P018 (`28030*0100`) signals on PPIDs `0xB5`/`0xB6`, a derived P/R/N/D/2/1 `Gear selector` line
-  from B5's switch/indicator names (Park capture-confirmed; selector sweep pending), and the observed `0x21` ATF temperature
+  from B5's switch/indicator names (the issue #20 selector sweep matched all 16 B5 replies, D with O/D OFF sets `AINDOD_B`),
+  and the observed `0x21` ATF temperature
   fields (16/49/67 °C in the GitHub issue #20 thermal captures), printing `ATF temperature: ... degC (sensor ... V)` and an
   unverified `Vehicle speed: ... km/h` from `0x21` VSP. Default PPIDs are `00,21,B5,B6`; `--cycles N --interval-ms MS` polls
   repeatedly for warm-up checks; `--info72` reads the captured `45 07 72 <ppid> <psn> <bytes> <checksum>` form. `0x71`,
