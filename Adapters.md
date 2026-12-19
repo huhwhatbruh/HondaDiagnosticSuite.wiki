@@ -11,7 +11,7 @@ An adapter is named with `-a` on the command line (the app has a picker with the
 | `j2534:/path/to/lib.so` (Linux), `j2534:NAME` or `j2534:C:\path\device.dll` (Windows) | Any SAE J2534 pass-through device with a library for your system |
 | `gd101-j2534` | GODIAG GD101 in J2534 mode, through the project's native Linux driver (**confirmed on a car**) |
 | `gd101` | GODIAG GD101 in ELM mode |
-| `mvci`, `mvci:/dev/cu.usbserial-XXXX` | XHorse M-VCI (Mini-VCI) cable, opened as raw 29-bit CAN at 500 kbit/s (**run on a car, on macOS**, by a contributor; see below) |
+| `mvci`, `mvci:/dev/cu.usbserial-XXXX` | XHorse M-VCI (Mini-VCI) cable, opened as raw 29-bit CAN at 500 kbit/s (**run on cars on macOS and Linux**, by contributors; see below) |
 | `elm:/dev/ttyUSB0` | ELM327 and compatible clones, STN11xx / OBDLink |
 | `elm-obd:/dev/ttyUSB0`, `gd101-obd` | Generic OBD-II on the K-line for older cars: tries ISO 9141-2, then ISO 14230-4 (5-baud, then fast start) and keeps whichever the car answers (**untested on a car**) |
 | `elm-obd9141`, `gd101-obd9141` | The same, forced to ISO 9141-2 |
@@ -78,7 +78,8 @@ through [rmvci](https://github.com/FletcherD/rmvci) as raw 29-bit CAN at 500 kbi
 acceptance filter, Honda's response ids `0x18DAF100` to `0x18DAF1FF`, because the cable stays silent until a filter is set. The app's
 picker shows the row only when the USB product name is `M-VCI`; the FTDI ids (`0403:6001`) are shared with ELM327 cables, so they are
 not used. With no port after the name (`-a mvci`) it finds the cable itself. Added in 0.8.0 by [@Oddiesea](https://github.com/Oddiesea),
-who ran it on a 2018 Fit/Jazz with an XHorse MVCI PRO J2534 clone, on a Mac. Not yet tried on Linux or Windows here.
+who ran it on a 2018 Fit/Jazz with an XHorse MVCI PRO J2534 clone, on a Mac. A 0.10.0 user report on Ubuntu 26.04.1 ran a clone
+(`mvci:/dev/ttyUSB0`) on a 2015 Fit L13B JDM ([report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/21)). Windows is not tried.
 
 ## macOS
 
@@ -96,7 +97,7 @@ What has actually run on a car, from the confirmed car and vehicle reports:
 | Adapter | Where it ran | Result |
 |---|---|---|
 | GODIAG GD101, J2534 mode | 2015 Accord (Linux), 2014 Odyssey (Linux) | Confirmed; ABS/VSA and EPS stayed silent on both |
-| XHorse M-VCI (Mini-VCI) | 2018 Fit/Jazz (macOS) | Working with `mvci`; see above |
+| XHorse M-VCI (Mini-VCI) | 2018 Fit/Jazz (macOS), 2015 Fit L13B JDM clone (Linux) | Working with `mvci`; see above |
 | ELM327 (USB and Bluetooth, several units) | 2015 Accord (macOS), 2018 CR-V (Linux), 2018 Fit/Jazz and 2022 Civic (macOS), 2019 Civic and 2021 Civic | Worked; the 2021 Civic's long code lists hit `BUFFER FULL` before the retry added in 0.5.1 (not re-tested since) |
 
 SocketCAN, slcan, J2534 libraries and `elm-obd` have been exercised against simulators only. If you try one, a vehicle report
