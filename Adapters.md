@@ -53,7 +53,9 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   neighbors and got valid empty replies), as do the speed/gear `0x60`/`0x61`/`0x62` and `0x12` layouts (VNC/VNM km/h,
   NEW/Nc/NM RPM, shift state SO, drive position ATPDRV; a `Transmission:` summary line is printed when they carry data;
   HC23/HC24 got valid empty replies on `0x60`/`0x61`, while `0x62` repeated the same 20-byte record matching the earlier
-  P0420 freeze frame, consistent with a stored snapshot, not live data; origin unverified). HC30-HC32 returned dynamic
+  P0420 freeze frame, consistent with a stored snapshot, not live data; origin unverified). All 22 `0x62` signals are
+  HDS `freeze=1` duplicate rows shared with `0x60`/`0x61`; `tblHipSignal` groups 38 freeze=1 PAT signals (20 of 0x62's),
+  none link to an ECU, and no table links 0x62 to P0420/freeze blocks/snapshot data. HC30-HC32 returned dynamic
   20-byte `0x12` payloads on the EAT-P018, with big-endian NEW/Nc/NM at offsets 14/16/18 tracking idle engine/mainshaft
   RPM while Nc and 0x21 VSP stayed zero (independent validation pending; HC33 added 210 `0x12` samples across five Park
   sessions, with `0x62` still matching HC24 and `0x74`/`0xFE` empty). B5 byte 5 bit 0x02 is HDS `ACC_B`, "A/C Clutch"
