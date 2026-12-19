@@ -55,7 +55,11 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   HC23/HC24 got valid empty replies on `0x60`/`0x61`, while `0x62` repeated the same 20-byte record matching the earlier
   P0420 freeze frame, consistent with a stored snapshot, not live data; origin unverified). HC30-HC32 returned dynamic
   20-byte `0x12` payloads on the EAT-P018, with big-endian NEW/Nc/NM at offsets 14/16/18 tracking idle engine/mainshaft
-  RPM while Nc and 0x21 VSP stayed zero (independent validation pending). The probed `0x70`/`0x74`/`0x12`/`0xFE` layouts
+  RPM while Nc and 0x21 VSP stayed zero (independent validation pending; HC33 added 210 `0x12` samples across five Park
+  sessions, with `0x62` still matching HC24 and `0x74`/`0xFE` empty). B5 byte 5 bit 0x02 is HDS `ACC_B`, "A/C Clutch"
+  (linked to EAT-P018); HC33's 214 B5 replies showed 0/106 active with A/C off and 50/106 with A/C on while all kept the
+  Park pattern. An unverified `0x20` layout (same shape as `0x70`, linked to EAT-P022/P023, with VSP and LCA) is decoded
+  for the next probe. The probed `0x70`/`0x74`/`0x12`/`0xFE` layouts
   are also decoded unverified; `0x70`/`0x74`/`0xFE` and `0xFF` returned valid empty replies in HC30/HC31.1, and the
   `0xFE`/`0xFF` rows define the 42 signals of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425)
   and link to no ECU, so they look like snapshot/freeze-data packet definitions rather than live PPIDs. `0xC5` is
