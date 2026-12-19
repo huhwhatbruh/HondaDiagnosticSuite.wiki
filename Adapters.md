@@ -54,7 +54,9 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   NEW/Nc/NM RPM, shift state SO, drive position ATPDRV; a `Transmission:` summary line is printed when they carry data;
   HC23/HC24 got valid empty replies on `0x60`/`0x61`, while `0x62` repeated the same 20-byte record matching the earlier
   P0420 freeze frame, consistent with a stored snapshot, not live data; origin unverified). Candidate unlinked
-  `0x70`/`0x74`/`0xFE`/`0xFF` HDS layouts are also decoded unverified but have not been probed yet; `0xC5` is
+  `0x70`/`0x74`/`0xFE`/`0xFF` HDS layouts are also decoded unverified but have not been probed yet; the `0xFE`/`0xFF` rows
+  define the 42 signals of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425) and link to no ECU,
+  so they look like snapshot/freeze-data packet definitions rather than live PPIDs. `0xC5` is
   raw-only, and only `45 05 71` / `45 07 72` read frames are built. These tools have only run against simulators/fakes,
   never on a car.
 
