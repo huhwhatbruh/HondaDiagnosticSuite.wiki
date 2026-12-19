@@ -50,13 +50,15 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   unverified `Vehicle speed: ... km/h` from `0x21` VSP. Default PPIDs are `00,21,B5,B6`; `--cycles N --interval-ms MS` polls
   repeatedly for warm-up checks; `--info72` reads the captured `45 07 72 <ppid> <psn> <bytes> <checksum>` form. `0x71`,
   `0xE2` and the neighboring `0x22`/`0x72`/`0x25`/`0x75` HDS layouts stay marked unverified (issue #20 HC24 probed all four
-  neighbors and got valid empty replies), as do the speed/gear candidate `0x60`/`0x61`/`0x62` layouts (VNC/VNM km/h,
+  neighbors and got valid empty replies), as do the speed/gear `0x60`/`0x61`/`0x62` and `0x12` layouts (VNC/VNM km/h,
   NEW/Nc/NM RPM, shift state SO, drive position ATPDRV; a `Transmission:` summary line is printed when they carry data;
   HC23/HC24 got valid empty replies on `0x60`/`0x61`, while `0x62` repeated the same 20-byte record matching the earlier
-  P0420 freeze frame, consistent with a stored snapshot, not live data; origin unverified). Candidate unlinked
-  `0x70`/`0x74`/`0xFE`/`0xFF` HDS layouts are also decoded unverified but have not been probed yet; the `0xFE`/`0xFF` rows
-  define the 42 signals of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425) and link to no ECU,
-  so they look like snapshot/freeze-data packet definitions rather than live PPIDs. `0xC5` is
+  P0420 freeze frame, consistent with a stored snapshot, not live data; origin unverified). HC30-HC32 returned dynamic
+  20-byte `0x12` payloads on the EAT-P018, with big-endian NEW/Nc/NM at offsets 14/16/18 tracking idle engine/mainshaft
+  RPM while Nc and 0x21 VSP stayed zero (independent validation pending). The probed `0x70`/`0x74`/`0x12`/`0xFE` layouts
+  are also decoded unverified; `0x70`/`0x74`/`0xFE` and `0xFF` returned valid empty replies in HC30/HC31.1, and the
+  `0xFE`/`0xFF` rows define the 42 signals of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425)
+  and link to no ECU, so they look like snapshot/freeze-data packet definitions rather than live PPIDs. `0xC5` is
   raw-only, and only `45 05 71` / `45 07 72` read frames are built. These tools have only run against simulators/fakes,
   never on a car.
 
