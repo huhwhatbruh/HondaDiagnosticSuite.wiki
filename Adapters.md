@@ -58,8 +58,9 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   RPM while Nc and 0x21 VSP stayed zero (independent validation pending; HC33 added 210 `0x12` samples across five Park
   sessions, with `0x62` still matching HC24 and `0x74`/`0xFE` empty). B5 byte 5 bit 0x02 is HDS `ACC_B`, "A/C Clutch"
   (linked to EAT-P018); HC33's 214 B5 replies showed 0/106 active with A/C off and 50/106 with A/C on while all kept the
-  Park pattern. An unverified `0x20` layout (same shape as `0x70`, linked to EAT-P022/P023, with VSP and LCA) and `0x24`
-  layout (nine signal-linked fields) are decoded for the next probes. The probed `0x70`/`0x74`/`0x12`/`0xFE` layouts
+  Park pattern. An unverified `0x20` layout (same shape as `0x70`, linked to EAT-P022/P023, with VSP and LCA),
+  `0x24` layout (nine signal-linked fields) and `0xB0`/`0xC0` switch/indicator pages (47/31 fields) are decoded for the
+  next probes. The probed `0x70`/`0x74`/`0x12`/`0xFE` layouts
   are also decoded unverified; `0x70`/`0x74`/`0xFE` and `0xFF` returned valid empty replies in HC30/HC31.1, and the
   `0xFE`/`0xFF` rows define the 42 signals of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425)
   and link to no ECU, so they look like snapshot/freeze-data packet definitions rather than live PPIDs. `0xC5` is
