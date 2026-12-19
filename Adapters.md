@@ -66,7 +66,7 @@ The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line 
   linked to EAT-P022/P023, with VSP and LCA), `0x24` layout (nine signal-linked fields) and `0xB0`/`0xC0`
   switch/indicator pages (47/31 fields) are decoded for the next probes. The probed `0x70`/`0x74`/`0x12`/`0xFE` layouts
   are also decoded unverified; `0x70`/`0x74`/`0xFE` and `0xFF` returned valid empty replies in HC30/HC31.1, and the
-  `0xFE`/`0xFF` rows define the 42 signal entries of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425)
+  `0xFE`/`0xFF` rows define the 42 entries of PAT's two `tblSnapshotPacket` rows 337/338 (PVT repeats them at 424/425)
   and link to no ECU, so they look like snapshot/freeze-data packet definitions rather than live PPIDs. `0xC5` is
   raw-only, and only `45 05 71` / `45 07 72` read frames are built. These tools have only run against simulators/fakes,
   never on a car.
