@@ -69,7 +69,7 @@ These have no CAN bus, so `scan` finds nothing. They answer generic OBD-II on th
 ```
 
 `elm-obd` tries ISO 9141-2 and both ISO 14230-4 starts and keeps whichever the car answers. This reads engine and emissions data only, and
-it cannot clear codes or write anything. Honda's own systems on these cars (ABS, airbags) are not supported yet. It has not been run on a car:
+it cannot clear codes or write anything. Honda's own systems on these cars (ABS, airbags) are not covered yet. It has not been run on a car:
 if it fails, run it again with `--log run.txt` (the file holds exactly what the adapter printed; remove your VIN from it) and attach it to a vehicle report.
 
 If something does not work, that is useful information: open a [vehicle report](https://github.com/huhwhatbruh/HondaDiagnosticSuite/issues/new?template=vehicle_report.md).

@@ -1,6 +1,6 @@
 # FAQ
 
-**Will it work on my Honda?** Maybe. It has been confirmed on one car; see [Supported vehicles](Supported-Vehicles).
+**Will it work on my Honda?** Yes, if your Honda speaks the diagnostic protocols hondascan covers: it is a generic Honda scanner that asks the car which control units it has instead of working from a list of models. The [Supported vehicles](Supported-Vehicles) page lists the cars it has actually been run on; if yours is not there, it is untested, not unsupported.
 Scanning and reading are harmless, and a report either way helps.
 
 **Does it need Windows or Wine?** No. It is a native Linux program, including the GODIAG GD101 driver, and since 0.2.0 there is also a native Windows build (a zip of `.exe` files).
