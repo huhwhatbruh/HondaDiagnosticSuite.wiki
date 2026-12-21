@@ -3,8 +3,8 @@
 ## 1. Download
 
 Get the archive from the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases). Each release has archives for
-Linux and Windows, and, when the release built one, macOS (if the latest release has no macOS archive, the
-previous release on the [Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases) has it):
+Linux and Windows, and, when the release built one, macOS (the latest macOS archive is in the 0.8.2 release on the
+[Releases page](https://github.com/huhwhatbruh/HondaDiagnosticSuite/releases)):
 
 | Archive | Built on | Runs on |
 |---|---|---|
