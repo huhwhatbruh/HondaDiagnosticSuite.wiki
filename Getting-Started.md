@@ -51,6 +51,7 @@ serial adapters and the udev rule, says what is missing, and exits 1 when someth
 ```
 
 The simulated car answers like a real one. In the app, pick `sim` as the adapter to look around before touching hardware.
+`sim:drive` starts a scripted drive at its launch and warms its coolant and transmission fluid; on the **Performance** screen the power estimate (and its peaks) only counts while the car is moving under load, so parked idle shows `—`.
 
 ## 4. First scan on a real car
 

@@ -34,6 +34,22 @@ unplug and replug it before using it here.
 The probe binaries and the immobilizer runner speak Honda's older DIAG-H K-line framing over a USB-to-K-line serial cable (not an ELM327), or a J2534-2 `HONDA_DIAGH` device for `immobi`:
 
 - `diagh-session PORT ROW [--log FILE]` wakes a row, sends one keep-awake and stops it (9600 8N1; rows 1, 2, 3, 14, 17 and 133; row 13 is refused, since one command byte there both reads and clears).
+
+  In HDS's tables the probe's `ROW` number is the system's `system_row` (the `protocol_row` column of `protocol_properties.csv` —
+  it is the database row of the module, not `PROTOCOL_TYPE`). Honda's VHONDA library has two physical layers
+  (`vhonda_properties.htm`): `DIAG_H` (0), on the Honda-specific DIAG-H line pin (`DIAG_H_PIN`: 1, 3, 8, 9, 11, 12, 13 or 14 default),
+  and `ISO_K` (1), on the standard K-line pin 7 at `BAUDRATE` (usually 10400 baud; PAT and PUH use this layer). So `DIAG_H_PIN` not
+  listing pin 7 does not mean pin 7 lacks DIAG-H-family modules: `ISO_K` modules are on pin 7. An ELM327 running `ATSP4`/`ATSP5` only
+  does ISO 9141-2 / ISO 14230-4 (KWP2000), not VHONDA wake/readout frames, and `BUSINIT:UNABLETOCONNECT` from `kwp` is the ELM327
+  failing its own KWP bus initialisation before a service request is sent.
+- **Pop-Up Hood (`PUH`, `system_row` 144)** is configured by HDS for `ISO_K` at **10400 baud** on pin 7: `Pop_Up_Hood` (`sub_1830`)
+  passes an ISO_K baud of 10400 and no DIAG-H baud to `CM.DetermineSystem`, which sets `PHYSICAL_LAYER = ISO_K` and `BAUDRATE = 10400`
+  (`Pop_Up_Hood` also asks *"Can we establish comms with the ISO_K PUH system?"*). Its row-144 messages in HDS's table are wake
+  `FE 04 5E A0`, keep-awake `5E 06 00 70 01 2B` and stop `5E 04 D0 CE`. PUH is **not** supported by `kwp` (not KWP2000) or by
+  `diagh-session` yet (row 144 is not in its list, and its HDS readout header byte `0x5E` is also its clear command byte, so read and
+  clear request forms must be distinguished from a captured tool read before adding one). A serial USB-to-K-line cable (not an
+  ELM327 in protocol mode) is the interface class to use for future read-only work; on macOS this source's serial layer also needs
+  `IOSSIOSPEED` support added for 10400 baud.
 - `hondascan immobi list|read KEY|run KEY|recover --port PORT|j2534:LIB|sim` covers the IMM3 immobilizer/key functions on
   the same DIAG-H link (row 17, module 0xD8), with a strict offline simulator for `--port sim`. `recover` verifies the
   pending record's VIN through the PCM, sends HDS's Cancellation and row-17 stop, and clears an interrupted write's
