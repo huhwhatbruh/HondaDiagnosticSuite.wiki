@@ -2,7 +2,7 @@
 
 **Use it**
 - [Getting started](Getting-Started)
-- [Supported vehicles](Supported-Vehicles)
+- [Verified Vehicles](Verified-Vehicles)
 - [Adapters](Adapters)
 - [Safety](Safety)
 - [Privacy](Privacy)

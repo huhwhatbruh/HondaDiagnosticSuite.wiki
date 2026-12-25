@@ -3,7 +3,7 @@
 > [!TIP]
 > A scan and a trouble-code read is already valuable, even if nothing else works.
 
-The most useful thing you can do is run the tool on a Honda that is not yet on the [tested list](Supported-Vehicles) and
+The most useful thing you can do is run the tool on a Honda that is not yet on the [Verified Vehicles page](Verified-Vehicles) and
 tell us what happened, including when nothing worked.
 
 ## What you need

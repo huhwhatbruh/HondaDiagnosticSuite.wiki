@@ -12,7 +12,7 @@ a health history of your car, with no Wine and no dealer software.
 | | |
 |---|---|
 | **[Getting started](Getting-Started)** | Install, connect an adapter, run your first scan |
-| **[Supported vehicles](Supported-Vehicles)** | Every Honda is supported; this is what has been tested so far |
+| **[Verified Vehicles](Verified-Vehicles)** | Checked scans, partial results and community reports by vehicle and adapter |
 | **[Adapters](Adapters)** | Which interfaces work and what to type for each |
 | **[Safety](Safety)** | What the tool will and will not send to your car |
 | **[How it was built](How-It-Was-Built)** | The decompiler, the firmware, the checks, the numbers |
@@ -21,7 +21,7 @@ a health history of your car, with no Wine and no dealer software.
 
 | | |
 |---|---|
-| **[Contributing a vehicle](Contributing-a-Vehicle)** | Help the project support your Honda |
+| **[Contributing a vehicle](Contributing-a-Vehicle)** | Share results from your Honda |
 | **[FAQ](FAQ)** | Short answers |
 | **[Roadmap](Roadmap)** | What comes next |
 
