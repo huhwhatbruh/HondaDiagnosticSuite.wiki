@@ -19,7 +19,7 @@ You can read exactly what would be sent before you decide: "See the exact report
 | Software | app version, operating system, CPU architecture |
 | An install id | a random 128-bit number made when you press Share and thrown away when you turn sharing off |
 
-Sessions and errors with the simulated car are never included. Nothing is sent until the app has run into an error or a scan on a real adapter has finished.
+The app excludes simulated and replay sessions from reports, including their errors, trouble codes and ECU identities. Only completed adapter sessions contribute vehicle data. Nothing is sent until the app has run into an error or a scan on a real adapter has finished.
 
 ## What is never sent
 

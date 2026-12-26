@@ -30,7 +30,7 @@ still incomplete.
 
 ## Known limits on the 2015 Accord
 
-- The scan finds the engine/CVT computer, SRS and instrument cluster. The recorded scans received no direct ABS or EPS replies.
+- The scan finds the engine/CVT computer, SRS and instrument cluster. The recorded scans received no direct ABS or EPS replies. The new identification reads still need confirmation on this car. A controller that answers a ping without returning identification data is shown as unavailable.
 - Some live-data groups are refused by the car (these are shown as refused, not as faults).
 - Reading the engine computer's memory is refused by the car, so engine-map work uses what the car reports while driving.
 
