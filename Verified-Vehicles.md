@@ -28,6 +28,8 @@ On Hondas from before about 2008 that have no CAN bus, `elm-obd` covers generic
 OBD-II on the K-line (trouble codes, VIN, live engine data); it has run only against a simulator, and Honda's own K-line systems are
 still incomplete.
 
+Reports from versions before 0.13.0 counted control-unit refusals and trailing timeouts as "failed" reads. Starting in 0.13.0, session summaries separate successful reads, refusals by the control unit, unanswered reads while the car is on, and trailing timeouts when the car switches off.
+
 ## Known limits on the 2015 Accord
 
 - The scan finds the engine/CVT computer, SRS and instrument cluster. The recorded scans received no direct ABS or EPS replies. The new identification reads still need confirmation on this car. A controller that answers a ping without returning identification data is shown as unavailable.

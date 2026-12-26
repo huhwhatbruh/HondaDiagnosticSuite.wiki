@@ -15,7 +15,7 @@ You can read exactly what would be sent before you decide: "See the exact report
 | The car | maker, model, year and plant, taken from the VIN. Never the check digit or the serial part, so the car cannot be looked up from it. |
 | Control units | which ones answered, with their ids and part numbers |
 | Trouble codes | code, failure type, its description, system, kind, how many sessions it showed in. No dates. |
-| Each scan (the newest five per car) | adapter type (for example `gd101-j2534` or `elm`, never a device path or port name), how long the scan took, how many reads worked, were refused or went unanswered |
+| Each scan (the newest five per car) | adapter type (for example `gd101-j2534` or `elm`, never a device path or port name), how long the scan took, and how many reads worked, were refused by the control unit, got no answer while the car was on, or timed out as the car switched off |
 | Software | app version, operating system, CPU architecture |
 | An install id | a random 128-bit number made when you press Share and thrown away when you turn sharing off |
 
